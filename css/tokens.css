@@ -1,0 +1,58 @@
+/* ==========================================================================
+   P1 设计令牌：暗影影院 (#060608) × 象牙纸面 (#F7F6F2)
+   严格双色相、双字族（NotoSansSC-VF + FusionPixel 12px 整倍数）
+   ========================================================================== */
+
+@font-face {
+  font-family: 'NotoSansSC';
+  src: url('../fonts/NotoSansSC-subset.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'FusionPixel';
+  src: url('../fonts/fusion-pixel-subset.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* 暗影影院表面 */
+  --dark-bg: #060608;
+  --dark-surface: #0d0d11;
+  --dark-ink: #f6f4ef;
+  --dark-ink-2: rgba(246, 244, 239, 0.72);
+  --dark-ink-3: rgba(246, 244, 239, 0.48);
+  --dark-line: rgba(255, 255, 255, 0.11);
+  --dark-line-strong: rgba(255, 255, 255, 0.24);
+  --accent-dark: #f09c4a;
+
+  /* 博物馆象牙纸面 */
+  --paper-bg: #f7f6f2;
+  --paper-card: #ffffff;
+  --paper-tint: #efece4;
+  --ink: #111111;
+  --ink-2: #52504b;
+  --ink-3: #85827a;
+  --line-light: rgba(17, 17, 17, 0.12);
+  --line-strong: #111111;
+  --accent-light: #c44d19;
+
+  /* 字族系统 */
+  --font-sans: 'NotoSansSC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-px: 'FusionPixel', monospace;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* 空间与网格 */
+  --nav-h: 64px;
+  --container-max: 1360px;
+  --gutter: 60px;
+
+  /* 动效节奏 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 0.22s;
+  --t-med: 0.38s;
+}

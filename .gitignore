@@ -1,0 +1,5 @@
+# Dev & local build/audit scripts (excluded from public GitHub Pages site)
+scripts/
+.DS_Store
+Thumbs.db
+*.log

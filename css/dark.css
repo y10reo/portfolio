@@ -1,0 +1,772 @@
+/* ==========================================================================
+   全黑阳极工业质感精修层（Teenage Engineering Obsidian Hardware Craft）
+   四阶纯中性炭黑材质 · 喷砂微颗粒 · 下凹式 OLED 仪器屏 · 机加工实体键帽
+   ========================================================================== */
+
+body.theme-all-dark {
+  --te-cavity: #050506;          /* Plane 0: 下凹式纯黑 OLED 腔体 */
+  --te-darkroom: #0a0a0a;        /* Plane 1: 深黑影院暗房底座 */
+  --te-chassis: #101011;         /* Plane 2: 阳极氧化哑光炭黑机身 */
+  --te-cap-top: #1f1f22;         /* Plane 3: 机加工键帽顶光面 */
+  --te-cap-bot: #141416;         /* Plane 3: 机加工键帽底面 */
+  --te-ink: #f3f3ef;             /* 骨白丝印主字 */
+  --te-ink-2: rgba(243, 243, 239, 0.72);
+  --te-ink-3: rgba(243, 243, 239, 0.44);
+  --te-signal: #f26522;          /* 阳极工业信号橙 */
+  --te-signal-hi: #ff8538;       /* LED 灯芯亮橙 */
+  --te-signal-glow: rgba(242, 101, 34, 0.26);
+  --te-seam: rgba(255, 255, 255, 0.09);
+  --te-seam-strong: rgba(255, 255, 255, 0.16);
+  --te-specular: rgba(255, 255, 255, 0.17);
+
+  /* 覆盖基础令牌，彻底清除蓝紫偏色 */
+  --dark-bg: var(--te-darkroom);
+  --dark-surface: var(--te-chassis);
+  --dark-ink: var(--te-ink);
+  --dark-ink-2: var(--te-ink-2);
+  --dark-ink-3: var(--te-ink-3);
+  --dark-line: var(--te-seam);
+  --dark-line-strong: var(--te-seam-strong);
+  --accent-dark: var(--te-signal);
+
+  background: var(--te-darkroom);
+  color: var(--te-ink);
+}
+
+/* --------------------------------------------------------------------------
+   阳极氧化铝微喷砂颗粒 + 顶部漫反射顶光 + CNC 金属接缝
+   -------------------------------------------------------------------------- */
+body.theme-all-dark .paper-section,
+body.theme-all-dark .dark-section,
+body.theme-all-dark .site-footer {
+  position: relative;
+}
+
+body.theme-all-dark .paper-section {
+  background-color: var(--te-chassis);
+  background-image:
+    radial-gradient(ellipse 74% 38% at 50% 0%, rgba(255, 255, 255, 0.036) 0%, transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='0.032'/%3E%3C/svg%3E");
+  color: var(--te-ink);
+  border-top: 1px solid #000000;
+}
+
+body.theme-all-dark .dark-section {
+  background-color: var(--te-darkroom);
+  background-image: radial-gradient(ellipse 68% 32% at 50% 0%, rgba(255, 255, 255, 0.022) 0%, transparent 70%);
+  color: var(--te-ink);
+  border-top: 1px solid #000000;
+}
+
+body.theme-all-dark .site-footer {
+  background-color: #0c0c0d;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255, 255, 255, 0.024) 0%, transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='0.026'/%3E%3C/svg%3E");
+  color: var(--te-ink);
+  border-top: 1px solid #000000;
+}
+
+/* CNC 机加工章节接缝高光脊线 */
+body.theme-all-dark .paper-section::before,
+body.theme-all-dark .dark-section::before,
+body.theme-all-dark .site-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.16) 16%,
+    rgba(255, 255, 255, 0.16) 84%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* 通用 5px 工业信号 LED 圆点 */
+body.theme-all-dark .led-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--te-signal-hi);
+  box-shadow: 0 0 8px rgba(242, 101, 34, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   吸顶导航 + 机加工音频拨键 + 首屏雕塑基座
+   -------------------------------------------------------------------------- */
+body.theme-all-dark .site-nav[data-nav-theme="dark"] {
+  background: rgba(10, 10, 11, 0.88);
+  color: var(--te-ink-2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.72), 0 10px 28px rgba(0, 0, 0, 0.34);
+}
+
+body.theme-all-dark .site-nav[data-nav-theme="dark"] .nav-brand-name {
+  color: var(--te-ink);
+}
+
+body.theme-all-dark .site-nav[data-nav-theme="dark"] .nav-brand-meta {
+  color: var(--te-ink-3);
+}
+
+body.theme-all-dark .site-nav[data-nav-theme="dark"] .nav-links a::after {
+  background: var(--te-signal);
+  box-shadow: 0 0 8px rgba(242, 101, 34, 0.65);
+}
+
+body.theme-all-dark .site-nav[data-nav-theme="dark"] .nav-audio {
+  background: linear-gradient(180deg, var(--te-cap-top) 0%, var(--te-cap-bot) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+  color: var(--te-ink);
+  box-shadow: inset 0 1px 0 var(--te-specular), 0 2px 6px rgba(0, 0, 0, 0.55);
+  transition: border-color var(--t-fast) var(--ease-out),
+              box-shadow var(--t-fast) var(--ease-out),
+              transform 0.12s var(--ease-out);
+}
+
+body.theme-all-dark .site-nav[data-nav-theme="dark"] .nav-audio:hover {
+  border-color: rgba(242, 101, 34, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 14px rgba(242, 101, 34, 0.18);
+}
+
+body.theme-all-dark .site-nav[data-nav-theme="dark"] .nav-audio:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.72);
+}
+
+body.theme-all-dark .site-nav[data-nav-theme="dark"] .nav-audio[aria-pressed="true"] {
+  border-color: rgba(242, 101, 34, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 133, 56, 0.32), 0 0 18px rgba(242, 101, 34, 0.22);
+}
+
+body.theme-all-dark .site-nav[data-nav-theme="dark"] .eq i {
+  background: var(--te-signal-hi);
+}
+
+/* 首屏电影视口 + 步进档位开关 + 雕塑基座 */
+body.theme-all-dark .hero {
+  background: var(--te-darkroom);
+}
+
+body.theme-all-dark .cinema-frame::after {
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0) 0%, rgba(10, 10, 10, 0.94) 100%);
+}
+
+body.theme-all-dark .cinema-progress {
+  background: rgba(255, 255, 255, 0.10);
+}
+
+body.theme-all-dark .cinema-progress-bar {
+  background: var(--te-signal);
+  box-shadow: 0 0 10px rgba(242, 101, 34, 0.75);
+}
+
+body.theme-all-dark .reel-tabs {
+  background: rgba(5, 5, 6, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+  padding: 4px;
+  gap: 4px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+body.theme-all-dark .reel-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-bottom: none;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  color: rgba(243, 243, 239, 0.56);
+  transition: color var(--t-fast) var(--ease-out),
+              background-color var(--t-fast) var(--ease-out),
+              border-color var(--t-fast) var(--ease-out),
+              box-shadow var(--t-fast) var(--ease-out);
+}
+
+body.theme-all-dark .reel-tab::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(243, 243, 239, 0.22);
+  transition: background-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+
+body.theme-all-dark .reel-tab:hover {
+  color: var(--te-ink);
+}
+
+body.theme-all-dark .reel-tab[aria-pressed="true"] {
+  background: linear-gradient(180deg, #252529 0%, #17171a 100%);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--te-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+body.theme-all-dark .reel-tab[aria-pressed="true"]::before {
+  background: var(--te-signal-hi);
+  box-shadow: 0 0 8px rgba(242, 101, 34, 0.9);
+}
+
+body.theme-all-dark .hero-plinth {
+  background: linear-gradient(180deg, #0d0d0e 0%, #0a0a0a 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* 极克制 VFD 点阵灯丝微背光：仅施用于核心工业信号橙巨数 */
+body.theme-all-dark .hero-plinth h1 .px-num,
+body.theme-all-dark .editorial-head h2 .px-num,
+body.theme-all-dark .dark-head h2 .px-num,
+body.theme-all-dark .hm strong.accent,
+body.theme-all-dark .review-col strong.accent,
+body.theme-all-dark .ret-metric-val.is-accent,
+body.theme-all-dark .eng-stat strong.accent {
+  color: var(--te-signal);
+  text-shadow: 0 0 24px var(--te-signal-glow);
+}
+
+body.theme-all-dark .hero-cta,
+body.theme-all-dark .dark-ext-link {
+  border-bottom-color: var(--te-signal);
+}
+
+body.theme-all-dark .hero-cta:hover,
+body.theme-all-dark .dark-ext-link:hover {
+  color: var(--te-signal-hi);
+}
+
+/* --------------------------------------------------------------------------
+   第一幕：精密瑞士刻度指标 + 下凹式纯黑 OLED 图版 + 机加工长键
+   -------------------------------------------------------------------------- */
+body.theme-all-dark .act-growth .act-kicker,
+body.theme-all-dark .act-sophon .act-kicker,
+body.theme-all-dark .act-eng .act-kicker,
+body.theme-all-dark .note-num,
+body.theme-all-dark .dark-note-num,
+body.theme-all-dark .eng-kicker {
+  color: var(--te-signal);
+}
+
+body.theme-all-dark .editorial-head,
+body.theme-all-dark .eng-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+body.theme-all-dark .editorial-head h2,
+body.theme-all-dark .eng-head h2,
+body.theme-all-dark .eng-col h3,
+body.theme-all-dark .folio-head h3,
+body.theme-all-dark .folio-chart-meta strong,
+body.theme-all-dark .note-item h4,
+body.theme-all-dark .review-col h4,
+body.theme-all-dark .hm strong,
+body.theme-all-dark .review-col strong,
+body.theme-all-dark .eng-stat strong,
+body.theme-all-dark .footer-brand .px,
+body.theme-all-dark .footer-edu,
+body.theme-all-dark .contact-val,
+body.theme-all-dark .discipline-note strong {
+  color: var(--te-ink);
+}
+
+body.theme-all-dark .folio-chart-meta .sub-accent,
+body.theme-all-dark .folio-link-btn,
+body.theme-all-dark .review-col .review-col-link,
+body.theme-all-dark .film-plate-caption button,
+body.theme-all-dark .cover-frame-meta span,
+body.theme-all-dark .ret-metric-delta {
+  color: var(--te-signal);
+}
+
+body.theme-all-dark .hm span,
+body.theme-all-dark .note-item p,
+body.theme-all-dark .review-col p,
+body.theme-all-dark .eng-stat > span,
+body.theme-all-dark .eng-prose,
+body.theme-all-dark .discipline-note,
+body.theme-all-dark .footer-att,
+body.theme-all-dark .ext-case-link {
+  color: var(--te-ink-2);
+}
+
+body.theme-all-dark .folio-head span,
+body.theme-all-dark .folio-chart-meta .sub-muted,
+body.theme-all-dark .folio-foot span,
+body.theme-all-dark .review-index-head,
+body.theme-all-dark .eng-head-aside,
+body.theme-all-dark .eng-stat strong .px-sub,
+body.theme-all-dark .eng-col-foot,
+body.theme-all-dark .footer-brand .en,
+body.theme-all-dark .contact-key,
+body.theme-all-dark .contact-act,
+body.theme-all-dark .colophon {
+  color: var(--te-ink-3);
+}
+
+/* 第一幕 2×2 指标顶部瑞士精密短标 */
+body.theme-all-dark .head-metrics {
+  gap: 24px 34px;
+}
+
+body.theme-all-dark .hm {
+  position: relative;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+body.theme-all-dark .hm::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  background: rgba(243, 243, 239, 0.55);
+}
+
+body.theme-all-dark .hm:first-child::before {
+  background: var(--te-signal);
+  box-shadow: 0 0 8px rgba(242, 101, 34, 0.7);
+}
+
+/* 下凹式纯黑 OLED 数据仪器舱 + 四角微细光学十字对位刻度 */
+body.theme-all-dark .chart-folio {
+  position: relative;
+  background: var(--te-cavity);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 2px 18px rgba(0, 0, 0, 0.90),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 1px 0 rgba(255, 255, 255, 0.08),
+    0 22px 46px rgba(0, 0, 0, 0.45);
+}
+
+body.theme-all-dark .chart-folio::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.30)) top left / 8px 1px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.30)) top left / 1px 8px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.30)) top right / 8px 1px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.30)) top right / 1px 8px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.30)) bottom left / 8px 1px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.30)) bottom left / 1px 8px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.30)) bottom right / 8px 1px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.30)) bottom right / 1px 8px no-repeat;
+}
+
+body.theme-all-dark .folio-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body.theme-all-dark .folio-head,
+body.theme-all-dark .folio-foot,
+body.theme-all-dark .note-item,
+body.theme-all-dark .review-index,
+body.theme-all-dark .eng-stats,
+body.theme-all-dark .discipline-note,
+body.theme-all-dark .ext-case-wrap,
+body.theme-all-dark .colophon {
+  border-color: var(--te-seam);
+}
+
+body.theme-all-dark .folio-divider {
+  background: var(--te-seam);
+}
+
+body.theme-all-dark .folio-link-btn,
+body.theme-all-dark .review-col .review-col-link {
+  border-bottom-color: rgba(242, 101, 34, 0.48);
+}
+
+body.theme-all-dark .folio-link-btn:hover {
+  color: var(--te-signal-hi);
+  border-bottom-color: var(--te-signal-hi);
+}
+
+/* 机加工阳极黑实体长键（彻底替代刺眼白块按钮） */
+body.theme-all-dark .note-proof-btn {
+  background: linear-gradient(180deg, var(--te-cap-top) 0%, var(--te-cap-bot) 100%);
+  color: var(--te-ink);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+  padding: 16px 20px;
+  box-shadow:
+    inset 0 1px 0 var(--te-specular),
+    0 1px 0 rgba(0, 0, 0, 0.85),
+    0 8px 20px rgba(0, 0, 0, 0.46);
+  transition: border-color var(--t-fast) var(--ease-out),
+              box-shadow var(--t-fast) var(--ease-out),
+              background var(--t-fast) var(--ease-out),
+              transform 0.12s var(--ease-out);
+}
+
+body.theme-all-dark .btn-label-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
+body.theme-all-dark .btn-key-arrow {
+  color: var(--te-ink-2);
+  transition: color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+
+body.theme-all-dark .note-proof-btn:hover {
+  background: linear-gradient(180deg, #252529 0%, #17171a 100%);
+  border-color: rgba(242, 101, 34, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 22px rgba(242, 101, 34, 0.16),
+    0 10px 24px rgba(0, 0, 0, 0.52);
+  transform: translateY(-1px);
+}
+
+body.theme-all-dark .note-proof-btn:hover .btn-key-arrow {
+  color: var(--te-signal-hi);
+  transform: translate(2px, -2px);
+}
+
+body.theme-all-dark .note-proof-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.75);
+}
+
+/* 底部 3 列实测索引：精密顶部短标 */
+body.theme-all-dark .review-index-links {
+  color: var(--te-ink);
+}
+
+body.theme-all-dark .review-col {
+  position: relative;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.theme-all-dark .review-col::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 16px;
+  height: 2px;
+  background: rgba(243, 243, 239, 0.38);
+}
+
+body.theme-all-dark .review-col:last-child::before {
+  background: var(--te-signal);
+}
+
+body.theme-all-dark .inline-link,
+body.theme-all-dark .ext-case-link {
+  border-bottom-color: rgba(243, 243, 239, 0.28);
+}
+
+body.theme-all-dark .inline-link:hover,
+body.theme-all-dark .ext-case-link:hover {
+  color: var(--te-signal-hi);
+  border-bottom-color: var(--te-signal-hi);
+}
+
+/* --------------------------------------------------------------------------
+   第二幕：金属装裱剧照 + 凹槽实体拨片 + 四通道遥测托盘
+   -------------------------------------------------------------------------- */
+body.theme-all-dark .film-plate-btn {
+  padding: 10px;
+  background: var(--te-cavity);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 2px 14px rgba(0, 0, 0, 0.90),
+    0 1px 0 rgba(255, 255, 255, 0.07),
+    0 24px 56px rgba(0, 0, 0, 0.56);
+}
+
+body.theme-all-dark .film-plate-btn img {
+  border-radius: 1px;
+}
+
+/* V6 / V7 下凹式硬件拨片轨道 */
+body.theme-all-dark .ver-switch {
+  background: var(--te-cavity);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+  padding: 4px;
+  gap: 4px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.88);
+}
+
+body.theme-all-dark .ver-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  color: var(--te-ink-3);
+  transition: color var(--t-fast) var(--ease-out),
+              background var(--t-fast) var(--ease-out),
+              border-color var(--t-fast) var(--ease-out),
+              box-shadow var(--t-fast) var(--ease-out);
+}
+
+body.theme-all-dark .ver-btn::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(243, 243, 239, 0.18);
+  transition: background-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+
+body.theme-all-dark .ver-btn:hover {
+  color: var(--te-ink);
+}
+
+body.theme-all-dark .ver-btn[aria-selected="true"] {
+  background: linear-gradient(180deg, #26262a 0%, #18181b 100%);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--te-ink);
+  font-weight: 500;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+body.theme-all-dark .ver-btn[aria-selected="true"]::before {
+  background: var(--te-signal-hi);
+  box-shadow: 0 0 8px rgba(242, 101, 34, 0.9);
+}
+
+/* 四通道留存遥测托盘（数学等距垂直通道分隔线） */
+body.theme-all-dark .retention-bar {
+  border-bottom: none;
+  padding-bottom: 18px;
+}
+
+body.theme-all-dark .retention-grid {
+  background: var(--te-cavity);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 3px;
+  padding: 36px 32px 34px;
+  gap: 0;
+  box-shadow:
+    inset 0 2px 16px rgba(0, 0, 0, 0.88),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+body.theme-all-dark .retention-grid > * {
+  padding: 0 28px;
+}
+
+body.theme-all-dark .retention-grid > *:first-child {
+  padding-left: 0;
+}
+
+body.theme-all-dark .retention-grid > *:last-child {
+  padding-right: 0;
+}
+
+body.theme-all-dark .retention-grid > *:not(:first-child) {
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 眼睛封面硬件展台装裱 */
+body.theme-all-dark .cover-frame {
+  background: var(--te-chassis);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 3px;
+  padding: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 20px 44px rgba(0, 0, 0, 0.55);
+}
+
+body.theme-all-dark .cover-frame-btn {
+  background: var(--te-cavity);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   第三幕：下凹式代码 OLED 舱 + 统一骨白/信号橙工程美学 + 精密三线表
+   -------------------------------------------------------------------------- */
+body.theme-all-dark .eng-col-left {
+  border-right-color: var(--te-seam);
+}
+
+body.theme-all-dark .eng-prose code,
+body.theme-all-dark .discipline-note code {
+  background: var(--te-cavity);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 2px;
+  padding: 1px 7px;
+  color: var(--te-ink);
+}
+
+body.theme-all-dark .diff-plate {
+  position: relative;
+  background: var(--te-cavity);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-left: 2px solid var(--te-signal);
+  border-radius: 3px;
+  padding: 20px 24px 22px;
+  box-shadow:
+    inset 0 2px 16px rgba(0, 0, 0, 0.88),
+    0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+body.theme-all-dark .diff-plate-head {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+body.theme-all-dark .diff-plate-head strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--te-ink);
+}
+
+body.theme-all-dark .diff-plate-head span {
+  color: var(--te-ink-3);
+}
+
+body.theme-all-dark .diff-code {
+  color: var(--te-ink);
+}
+
+/* 去除薄荷绿：逻辑主线骨白 + 工业信号橙行首符号 + 钛灰注释 */
+body.theme-all-dark .diff-code .d-add {
+  color: var(--te-ink);
+}
+
+body.theme-all-dark .diff-code .d-sign {
+  color: var(--te-signal-hi);
+  font-weight: 600;
+}
+
+body.theme-all-dark .diff-code .d-cmt {
+  color: rgba(243, 243, 239, 0.42);
+}
+
+/* Gemma 4 学术三线表 */
+body.theme-all-dark .three-line-table thead th {
+  color: var(--te-ink);
+  border-top: 1.5px solid rgba(243, 243, 239, 0.42);
+  border-bottom: 1px solid rgba(243, 243, 239, 0.20);
+}
+
+body.theme-all-dark .three-line-table tbody td {
+  color: var(--te-ink-2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+body.theme-all-dark .three-line-table tbody tr:last-child td {
+  border-bottom: 1.5px solid rgba(243, 243, 239, 0.42);
+}
+
+body.theme-all-dark .three-line-table tbody tr.row-best td {
+  color: var(--te-ink);
+  background: rgba(242, 101, 34, 0.07);
+}
+
+body.theme-all-dark .three-line-table tbody tr.row-best td:first-child {
+  padding-left: 10px;
+}
+
+body.theme-all-dark .three-line-table tbody tr.row-best td:last-child {
+  padding-right: 10px;
+  color: var(--te-signal-hi);
+}
+
+/* --------------------------------------------------------------------------
+   终章联络底栏（下凹式联络接线板）+ 统一质感证据抽屉
+   -------------------------------------------------------------------------- */
+body.theme-all-dark .footer-grid {
+  border-top: none;
+  padding-top: 68px;
+}
+
+body.theme-all-dark .contact-ledger {
+  background: var(--te-cavity);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 2px 12px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+body.theme-all-dark .contact-row {
+  padding: 17px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+
+body.theme-all-dark .contact-row:last-child {
+  border-bottom: none;
+}
+
+body.theme-all-dark .contact-row:hover {
+  background: rgba(242, 101, 34, 0.08);
+}
+
+body.theme-all-dark .contact-row:hover .contact-act {
+  color: var(--te-signal-hi);
+}
+
+/* 证据抽屉灯箱与复制轻提示完全对齐硬件色温 */
+body.theme-all-dark .proof-drawer {
+  background: rgba(7, 7, 8, 0.96);
+}
+
+body.theme-all-dark .drawer-top {
+  background: rgba(16, 16, 17, 0.90);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+body.theme-all-dark .drawer-tab,
+body.theme-all-dark .drawer-nav-btn,
+body.theme-all-dark .drawer-close-btn {
+  background: linear-gradient(180deg, var(--te-cap-top) 0%, var(--te-cap-bot) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+body.theme-all-dark .drawer-tab[aria-selected="true"] {
+  background: var(--te-signal);
+  border-color: var(--te-signal-hi);
+  color: #050506;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 14px rgba(242, 101, 34, 0.35);
+}
+
+body.theme-all-dark .drawer-img-shell {
+  background: var(--te-cavity);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+  box-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.9), 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+
+body.theme-all-dark .copy-toast {
+  background: linear-gradient(180deg, #222226 0%, #151518 100%);
+  color: var(--te-ink);
+  border: 1px solid rgba(242, 101, 34, 0.55);
+  border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 12px 32px rgba(0, 0, 0, 0.65);
+}
