@@ -121,8 +121,11 @@
   const audioToggleBtn = document.getElementById('audio-toggle');
   const audioLabelEl = document.getElementById('audio-label');
   const TARGET_VOL = 0.34;
+  const UNLOCK_EVENTS = ['pointerdown', 'touchstart', 'keydown', 'click'];
   let audioFadeTimer = null;
   let userEnabledAudio = false;
+  let userMutedManually = false;
+  let unlockArmed = false;
 
   function setAudioUI(playing) {
     if (!audioToggleBtn) return;
@@ -155,20 +158,61 @@
     }, stepMs);
   }
 
-  function startAudio() {
+  function handleFirstInteraction(e) {
+    if (userMutedManually || !bgmAudio || !bgmAudio.paused) {
+      disarmAutoUnlock();
+      return;
+    }
+    if (audioToggleBtn && e && e.target && audioToggleBtn.contains(e.target)) {
+      return;
+    }
+    startAudio(false);
+  }
+
+  function armAutoUnlock() {
+    if (unlockArmed || userMutedManually) return;
+    unlockArmed = true;
+    UNLOCK_EVENTS.forEach((evt) => {
+      document.addEventListener(evt, handleFirstInteraction, { capture: true, passive: true });
+    });
+  }
+
+  function disarmAutoUnlock() {
+    if (!unlockArmed) return;
+    unlockArmed = false;
+    UNLOCK_EVENTS.forEach((evt) => {
+      document.removeEventListener(evt, handleFirstInteraction, { capture: true });
+    });
+  }
+
+  function startAudio(fromAuto) {
     if (!bgmAudio) return;
+    if (!bgmAudio.paused) {
+      if (bgmAudio.volume > TARGET_VOL) bgmAudio.volume = TARGET_VOL;
+      userEnabledAudio = true;
+      disarmAutoUnlock();
+      setAudioUI(true);
+      return;
+    }
     bgmAudio.volume = 0;
     const p = bgmAudio.play();
     if (p && typeof p.then === 'function') {
       p.then(() => {
         userEnabledAudio = true;
+        userMutedManually = false;
+        disarmAutoUnlock();
         setAudioUI(true);
         fadeAudio(TARGET_VOL, 650);
       }).catch(() => {
         setAudioUI(false);
+        if (fromAuto && !userMutedManually) {
+          armAutoUnlock();
+        }
       });
     } else {
       userEnabledAudio = true;
+      userMutedManually = false;
+      disarmAutoUnlock();
       setAudioUI(true);
       fadeAudio(TARGET_VOL, 650);
     }
@@ -177,6 +221,8 @@
   function stopAudio() {
     if (!bgmAudio) return;
     userEnabledAudio = false;
+    userMutedManually = true;
+    disarmAutoUnlock();
     setAudioUI(false);
     fadeAudio(0, 320, () => {
       bgmAudio.pause();
@@ -188,7 +234,7 @@
       if (bgmAudio && !bgmAudio.paused) {
         stopAudio();
       } else {
-        startAudio();
+        startAudio(false);
       }
     });
   }
@@ -202,6 +248,12 @@
       if (p && typeof p.catch === 'function') p.catch(() => {});
     }
   });
+
+  /* 默认起播；如遇浏览器冷启动拦截，则在页面首次交互或微信桥就绪时无缝起播 */
+  startAudio(true);
+  document.addEventListener('WeixinJSBridgeReady', () => {
+    if (!userMutedManually) startAudio(true);
+  }, false);
 
   /* ========================================================================
      4. 第二幕：《三体·智子》V6 / V7 巨幅点阵留存跃迁切换
