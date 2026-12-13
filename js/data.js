@@ -22,7 +22,7 @@ window.PORTFOLIO_DATA = {
     {
       id: 'x-analytics',
       tab: '01 X 90天后台',
-      title: 'X 账号 @y10reo · 90 天官方后台数据原图',
+      title: 'X（推特）账号 @y10reo · 90 天官方后台数据原图',
       sub: '累计 140 万曝光 · 5,900 粉丝中 4,200 蓝 V 认证（占比超 70%）· 4,500 近 24 小时活跃粉',
       src: 'assets/proofs/x-analytics-140w.webp',
       alt: 'X 账号 @y10reo 90 天后台真实数据截图：140 万曝光、4,200 蓝 V 认证粉丝'
