@@ -31,7 +31,7 @@ window.PORTFOLIO_DATA = {
       id: 'x-post',
       tab: '02 X 25万爆款帖',
       title: '单条工具实测爆款原帖 · 25.09 万自然浏览',
-      sub: '源于抖音 Personal Agent 横评评论区追问 · Meta Muse 虚拟机参数一手实测 · 551 收藏 / 202 评论',
+      sub: 'Meta Muse 虚拟机硬件参数一手实测与同档云主机比价 · 25.09 万自然浏览 · 551 收藏 / 202 评论',
       src: 'assets/proofs/x-post-250k.webp',
       alt: 'X 平台单条虚拟机参数一手实测原帖截图：25.09 万浏览'
     },
