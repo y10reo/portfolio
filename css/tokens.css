@@ -1,58 +1,69 @@
 /* ==========================================================================
-   P1 设计令牌：暗影影院 (#060608) × 象牙纸面 (#F7F6F2)
-   严格双色相、双字族（NotoSansSC-VF + FusionPixel 12px 整倍数）
+   设计令牌：Leica × A24 暗房编辑画册 + Analogue 精密标尺体系
+   纯本地三字族（NotoSerifSC-VF 编辑衬线 + NotoSansSC-VF 正文 + DIN 1451 精密刻度）
    ========================================================================== */
 
 @font-face {
   font-family: 'NotoSansSC';
-  src: url('../fonts/NotoSansSC-subset.woff2?v=20261214b') format('woff2');
+  src: url('../fonts/NotoSansSC-subset.woff2?v=20261214c') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'FusionPixel';
-  src: url('../fonts/fusion-pixel-subset.woff2?v=20261214b') format('woff2');
-  font-weight: 400;
+  font-family: 'NotoSerifSC';
+  src: url('../fonts/NotoSerifSC-subset.woff2?v=20261214c') format('woff2');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DINPrecision';
+  src: url('../fonts/bahnschrift-num.woff2?v=20261214c') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 75% 100%;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
-  /* 暗影影院表面 */
-  --dark-bg: #060608;
-  --dark-surface: #0d0d11;
-  --dark-ink: #f6f4ef;
-  --dark-ink-2: rgba(246, 244, 239, 0.72);
-  --dark-ink-3: rgba(246, 244, 239, 0.48);
-  --dark-line: rgba(255, 255, 255, 0.11);
-  --dark-line-strong: rgba(255, 255, 255, 0.24);
-  --accent-dark: #f09c4a;
+  /* 暗房画册基础令牌 */
+  --dark-bg: #090807;
+  --dark-surface: #0f0e0d;
+  --dark-ink: #f3efe6;
+  --dark-ink-2: rgba(243, 239, 230, 0.68);
+  --dark-ink-3: rgba(243, 239, 230, 0.42);
+  --dark-line: rgba(243, 239, 230, 0.10);
+  --dark-line-strong: rgba(243, 239, 230, 0.18);
+  --accent-dark: #e36428;
 
-  /* 博物馆象牙纸面 */
-  --paper-bg: #f7f6f2;
-  --paper-card: #ffffff;
-  --paper-tint: #efece4;
-  --ink: #111111;
-  --ink-2: #52504b;
-  --ink-3: #85827a;
-  --line-light: rgba(17, 17, 17, 0.12);
-  --line-strong: #111111;
-  --accent-light: #c44d19;
+  /* 兼容底色令牌 */
+  --paper-bg: #0f0e0d;
+  --paper-card: #050504;
+  --paper-tint: #151413;
+  --ink: #f3efe6;
+  --ink-2: rgba(243, 239, 230, 0.68);
+  --ink-3: rgba(243, 239, 230, 0.42);
+  --line-light: rgba(243, 239, 230, 0.10);
+  --line-strong: #f3efe6;
+  --accent-light: #e36428;
 
   /* 字族系统 */
+  --font-serif: 'NotoSerifSC', Georgia, 'Songti SC', serif;
   --font-sans: 'NotoSansSC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --font-px: 'FusionPixel', monospace;
+  --font-din: 'DINPrecision', 'NotoSansSC', sans-serif;
+  --font-px: 'DINPrecision', 'NotoSansSC', sans-serif;
   --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
 
   /* 空间与网格 */
-  --nav-h: 64px;
+  --nav-h: 60px;
   --container-max: 1360px;
-  --gutter: 60px;
+  --gutter: 64px;
 
-  /* 动效节奏 */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --t-fast: 0.22s;
-  --t-med: 0.38s;
+  /* 阻尼物理动效节奏 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 0.24s;
+  --t-med: 0.44s;
 }

@@ -1,25 +1,26 @@
 /* ==========================================================================
-   全黑阳极工业质感精修层（Teenage Engineering Obsidian Hardware Craft）
-   四阶纯中性炭黑材质 · 喷砂微颗粒 · 下凹式 OLED 仪器屏 · 机加工实体键帽
+   Leica × A24 暗房编辑画册 + Analogue 精密标尺体系（最终全站精修层）
+   银盐暗房暖黑 (#090807 / #0F0E0D) · 暖纸白 (#F3EFE6) · 朱红橙 (#E36428)
+   NotoSerifSC-VF 编辑衬线主视觉 + DIN 1451 精密仪表刻度 + 无框通栏标尺网格 + 十字准星
    ========================================================================== */
 
 body.theme-all-dark {
-  --te-cavity: #050506;          /* Plane 0: 下凹式纯黑 OLED 腔体 */
-  --te-darkroom: #0a0a0a;        /* Plane 1: 深黑影院暗房底座 */
-  --te-chassis: #101011;         /* Plane 2: 阳极氧化哑光炭黑机身 */
-  --te-cap-top: #1f1f22;         /* Plane 3: 机加工键帽顶光面 */
-  --te-cap-bot: #141416;         /* Plane 3: 机加工键帽底面 */
-  --te-ink: #f3f3ef;             /* 骨白丝印主字 */
-  --te-ink-2: rgba(243, 243, 239, 0.72);
-  --te-ink-3: rgba(243, 243, 239, 0.44);
-  --te-signal: #f26522;          /* 阳极工业信号橙 */
-  --te-signal-hi: #ff8538;       /* LED 灯芯亮橙 */
-  --te-signal-glow: rgba(242, 101, 34, 0.26);
-  --te-seam: rgba(255, 255, 255, 0.09);
-  --te-seam-strong: rgba(255, 255, 255, 0.16);
-  --te-specular: rgba(255, 255, 255, 0.17);
+  --te-cavity: #050504;          /* Plane 0: 下凹式纯黑 OLED 仪表面板 */
+  --te-darkroom: #090807;        /* Plane 1: 银盐暗房深黑底座 */
+  --te-chassis: #0f0e0d;         /* Plane 2: 哑光暗房画廊展台 */
+  --te-cap-top: #1d1b19;         /* Plane 3: 精密控件顶光面 */
+  --te-cap-bot: #121110;         /* Plane 3: 精密控件底面 */
+  --te-ink: #f3efe6;             /* 暖纸白主字 */
+  --te-ink-2: rgba(243, 239, 230, 0.68);
+  --te-ink-3: rgba(243, 239, 230, 0.42);
+  --te-signal: #e36428;          /* Leica 朱红橙 */
+  --te-signal-hi: #f58249;       /* 焦平面暖亮橙 */
+  --te-signal-glow: rgba(227, 100, 40, 0.20);
+  --te-seam: rgba(243, 239, 230, 0.10);
+  --te-seam-strong: rgba(243, 239, 230, 0.18);
+  --te-specular: rgba(243, 239, 230, 0.16);
+  --ease-heavy: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* 覆盖基础令牌，彻底清除蓝紫偏色 */
   --dark-bg: var(--te-darkroom);
   --dark-surface: var(--te-chassis);
   --dark-ink: var(--te-ink);
@@ -31,10 +32,28 @@ body.theme-all-dark {
 
   background: var(--te-darkroom);
   color: var(--te-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+body.theme-all-dark .din,
+body.theme-all-dark .din-readout {
+  font-family: var(--font-din);
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: "wght" 400, "wdth" 96;
+}
+
+body.theme-all-dark .led-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--te-signal-hi);
+  box-shadow: 0 0 8px rgba(227, 100, 40, 0.85);
+  flex-shrink: 0;
 }
 
 /* --------------------------------------------------------------------------
-   阳极氧化铝微喷砂颗粒 + 顶部漫反射顶光 + CNC 金属接缝
+   暗房材质平面 + CNC 顶光脊线
    -------------------------------------------------------------------------- */
 body.theme-all-dark .paper-section,
 body.theme-all-dark .dark-section,
@@ -45,202 +64,289 @@ body.theme-all-dark .site-footer {
 body.theme-all-dark .paper-section {
   background-color: var(--te-chassis);
   background-image:
-    radial-gradient(ellipse 74% 38% at 50% 0%, rgba(255, 255, 255, 0.036) 0%, transparent 72%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='0.032'/%3E%3C/svg%3E");
+    radial-gradient(ellipse 70% 32% at 50% 0%, rgba(243, 239, 230, 0.030) 0%, transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='0.022'/%3E%3C/svg%3E");
   color: var(--te-ink);
   border-top: 1px solid #000000;
+  padding: 100px 0 112px;
 }
 
 body.theme-all-dark .dark-section {
   background-color: var(--te-darkroom);
-  background-image: radial-gradient(ellipse 68% 32% at 50% 0%, rgba(255, 255, 255, 0.022) 0%, transparent 70%);
+  background-image: radial-gradient(ellipse 68% 30% at 50% 0%, rgba(243, 239, 230, 0.024) 0%, transparent 72%);
   color: var(--te-ink);
   border-top: 1px solid #000000;
+  padding: 96px 0 112px;
 }
 
 body.theme-all-dark .site-footer {
-  background-color: #0c0c0d;
-  background-image:
-    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255, 255, 255, 0.024) 0%, transparent 72%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='0.026'/%3E%3C/svg%3E");
+  background-color: #0b0a09;
+  background-image: radial-gradient(ellipse 68% 42% at 50% 0%, rgba(243, 239, 230, 0.022) 0%, transparent 72%);
   color: var(--te-ink);
   border-top: 1px solid #000000;
 }
 
-/* CNC 机加工章节接缝高光脊线 */
 body.theme-all-dark .paper-section::before,
 body.theme-all-dark .dark-section::before,
 body.theme-all-dark .site-footer::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 0; left: 0; right: 0;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.16) 16%,
-    rgba(255, 255, 255, 0.16) 84%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg, transparent 0%, rgba(243, 239, 230, 0.16) 18%, rgba(243, 239, 230, 0.16) 82%, transparent 100%);
   pointer-events: none;
 }
 
-/* 通用 5px 工业信号 LED 圆点 */
-body.theme-all-dark .led-dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--te-signal-hi);
-  box-shadow: 0 0 8px rgba(242, 101, 34, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  flex-shrink: 0;
-}
-
 /* --------------------------------------------------------------------------
-   吸顶导航 + 机加工音频拨键 + 首屏雕塑基座
+   吸顶暗房画册导航
    -------------------------------------------------------------------------- */
 body.theme-all-dark .site-nav[data-nav-theme="dark"] {
-  background: rgba(10, 10, 11, 0.88);
+  background: rgba(9, 8, 7, 0.86);
   color: var(--te-ink-2);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.72), 0 10px 28px rgba(0, 0, 0, 0.34);
+  border-bottom: 1px solid var(--te-seam);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+body.theme-all-dark .site-nav-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+body.theme-all-dark .nav-brand {
+  gap: 18px;
 }
 
 body.theme-all-dark .site-nav[data-nav-theme="dark"] .nav-brand-name {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.10em;
   color: var(--te-ink);
 }
 
 body.theme-all-dark .site-nav[data-nav-theme="dark"] .nav-brand-meta {
   color: var(--te-ink-3);
+  font-weight: 300;
 }
 
 body.theme-all-dark .site-nav[data-nav-theme="dark"] .nav-links a::after {
   background: var(--te-signal);
-  box-shadow: 0 0 8px rgba(242, 101, 34, 0.65);
+  height: 1px;
 }
 
 body.theme-all-dark .site-nav[data-nav-theme="dark"] .nav-audio {
-  background: linear-gradient(180deg, var(--te-cap-top) 0%, var(--te-cap-bot) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 3px;
+  background: rgba(243, 239, 230, 0.03);
+  border: 1px solid var(--te-seam-strong);
+  border-radius: 999px;
+  padding: 6px 15px;
   color: var(--te-ink);
-  box-shadow: inset 0 1px 0 var(--te-specular), 0 2px 6px rgba(0, 0, 0, 0.55);
-  transition: border-color var(--t-fast) var(--ease-out),
-              box-shadow var(--t-fast) var(--ease-out),
-              transform 0.12s var(--ease-out);
+  font-size: 12px;
+  transition: border-color var(--t-fast) var(--ease-heavy),
+              background-color var(--t-fast) var(--ease-heavy),
+              transform 0.14s var(--ease-heavy);
 }
 
 body.theme-all-dark .site-nav[data-nav-theme="dark"] .nav-audio:hover {
-  border-color: rgba(242, 101, 34, 0.65);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 14px rgba(242, 101, 34, 0.18);
+  border-color: rgba(227, 100, 40, 0.72);
+  background: rgba(227, 100, 40, 0.08);
 }
 
 body.theme-all-dark .site-nav[data-nav-theme="dark"] .nav-audio:active {
   transform: translateY(1px);
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.72);
 }
 
 body.theme-all-dark .site-nav[data-nav-theme="dark"] .nav-audio[aria-pressed="true"] {
-  border-color: rgba(242, 101, 34, 0.75);
-  box-shadow: inset 0 1px 0 rgba(255, 133, 56, 0.32), 0 0 18px rgba(242, 101, 34, 0.22);
+  border-color: rgba(227, 100, 40, 0.78);
+  background: rgba(227, 100, 40, 0.10);
 }
 
 body.theme-all-dark .site-nav[data-nav-theme="dark"] .eq i {
   background: var(--te-signal-hi);
 }
 
-/* 首屏电影视口 + 步进档位开关 + 雕塑基座 */
+/* --------------------------------------------------------------------------
+   首屏：100% 纯净无遮挡电影画幅 + 独立 40px 播控槽 + 编辑衬线基座
+   -------------------------------------------------------------------------- */
 body.theme-all-dark .hero {
   background: var(--te-darkroom);
+  height: 100vh;
+  min-height: 780px;
+  max-height: 940px;
+  padding-top: var(--nav-h);
 }
 
+body.theme-all-dark .cinema-frame {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #000000;
+}
+
+/* 彻底取消覆盖在视频画面上的底部渐变黑遮罩，保持深空画幅 100% 通透 */
 body.theme-all-dark .cinema-frame::after {
-  background: linear-gradient(180deg, rgba(10, 10, 10, 0) 0%, rgba(10, 10, 10, 0.94) 100%);
+  display: none;
 }
 
-body.theme-all-dark .cinema-progress {
-  background: rgba(255, 255, 255, 0.10);
+body.theme-all-dark .cinema-rail {
+  position: relative;
+  height: 40px;
+  flex-shrink: 0;
+  background: var(--te-cavity);
+  border-top: 1px solid rgba(243, 239, 230, 0.08);
+  border-bottom: 1px solid var(--te-seam);
 }
 
-body.theme-all-dark .cinema-progress-bar {
+body.theme-all-dark .cinema-rail .cinema-progress {
+  position: absolute;
+  top: -1px;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: rgba(243, 239, 230, 0.07);
+}
+
+body.theme-all-dark .cinema-rail .cinema-progress-bar {
   background: var(--te-signal);
-  box-shadow: 0 0 10px rgba(242, 101, 34, 0.75);
+  box-shadow: 0 0 10px rgba(227, 100, 40, 0.78);
 }
 
-body.theme-all-dark .reel-tabs {
-  background: rgba(5, 5, 6, 0.76);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 3px;
-  padding: 4px;
-  gap: 4px;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.85);
+body.theme-all-dark .cinema-rail-inner {
+  max-width: var(--container-max);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
 
-body.theme-all-dark .reel-tab {
+body.theme-all-dark .rail-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--te-ink-3);
+  letter-spacing: 0.02em;
+}
+
+body.theme-all-dark .cinema-rail .reel-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  height: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+body.theme-all-dark .cinema-rail .reel-tab {
+  position: relative;
+  height: 100%;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 13px;
-  border-bottom: none;
-  border-radius: 2px;
-  border: 1px solid transparent;
-  color: rgba(243, 243, 239, 0.56);
-  transition: color var(--t-fast) var(--ease-out),
-              background-color var(--t-fast) var(--ease-out),
-              border-color var(--t-fast) var(--ease-out),
-              box-shadow var(--t-fast) var(--ease-out);
+  padding: 0 2px;
+  font-size: 12px;
+  color: var(--te-ink-3);
+  border: none;
+  transition: color var(--t-fast) var(--ease-heavy);
 }
 
-body.theme-all-dark .reel-tab::before {
+body.theme-all-dark .cinema-rail .reel-tab:hover {
+  color: var(--te-ink);
+}
+
+body.theme-all-dark .cinema-rail .reel-tab[aria-pressed="true"] {
+  color: var(--te-ink);
+  background: none;
+  box-shadow: none;
+}
+
+body.theme-all-dark .cinema-rail .reel-tab[aria-pressed="true"] .din {
+  color: var(--te-signal-hi);
+}
+
+body.theme-all-dark .cinema-rail .reel-tab[aria-pressed="true"]::after {
   content: '';
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: rgba(243, 243, 239, 0.22);
-  transition: background-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
-}
-
-body.theme-all-dark .reel-tab:hover {
-  color: var(--te-ink);
-}
-
-body.theme-all-dark .reel-tab[aria-pressed="true"] {
-  background: linear-gradient(180deg, #252529 0%, #17171a 100%);
-  border-color: rgba(255, 255, 255, 0.16);
-  color: var(--te-ink);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 6px rgba(0, 0, 0, 0.65);
-}
-
-body.theme-all-dark .reel-tab[aria-pressed="true"]::before {
-  background: var(--te-signal-hi);
-  box-shadow: 0 0 8px rgba(242, 101, 34, 0.9);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  background: var(--te-signal);
 }
 
 body.theme-all-dark .hero-plinth {
-  background: linear-gradient(180deg, #0d0d0e 0%, #0a0a0a 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+  max-width: var(--container-max);
+  width: 100%;
+  margin: 0 auto;
+  padding: 36px var(--gutter) 44px;
+  background: transparent;
+  border-top: none;
+  box-shadow: none;
+  display: grid;
+  grid-template-columns: 1.38fr 0.62fr;
+  gap: 64px;
+  align-items: end;
 }
 
-/* 极克制 VFD 点阵灯丝微背光：仅施用于核心工业信号橙巨数 */
-body.theme-all-dark .hero-plinth h1 .px-num,
-body.theme-all-dark .editorial-head h2 .px-num,
-body.theme-all-dark .dark-head h2 .px-num,
-body.theme-all-dark .hm strong.accent,
-body.theme-all-dark .review-col strong.accent,
-body.theme-all-dark .ret-metric-val.is-accent,
-body.theme-all-dark .eng-stat strong.accent {
-  color: var(--te-signal);
-  text-shadow: 0 0 24px var(--te-signal-glow);
+body.theme-all-dark .hero-plinth h1 {
+  font-family: var(--font-serif);
+  font-size: 46px;
+  font-weight: 300;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--te-ink);
+}
+
+body.theme-all-dark .hero-num {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.2em;
+  letter-spacing: -0.03em;
+  color: var(--te-signal-hi);
+  text-shadow: 0 0 26px var(--te-signal-glow);
+}
+
+body.theme-all-dark .hero-unit {
+  font-family: var(--font-serif);
+  font-size: 0.82em;
+  font-weight: 300;
+  color: var(--te-signal-hi);
+}
+
+body.theme-all-dark .hero-sep {
+  color: rgba(243, 239, 230, 0.22);
+  margin: 0 12px;
+  font-weight: 200;
+}
+
+body.theme-all-dark .hero-side {
+  padding-left: 28px;
+  border-left: 1px solid var(--te-seam);
+}
+
+body.theme-all-dark .hero-side p {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--te-ink-2);
 }
 
 body.theme-all-dark .hero-cta,
 body.theme-all-dark .dark-ext-link {
-  border-bottom-color: var(--te-signal);
+  border-bottom: 1px solid var(--te-signal);
+  font-weight: 400;
+  color: var(--te-ink);
+  transition: color var(--t-fast) var(--ease-heavy), border-color var(--t-fast) var(--ease-heavy);
 }
 
 body.theme-all-dark .hero-cta:hover,
@@ -249,78 +355,12 @@ body.theme-all-dark .dark-ext-link:hover {
 }
 
 /* --------------------------------------------------------------------------
-   第一幕：精密瑞士刻度指标 + 下凹式纯黑 OLED 图版 + 机加工长键
+   第一幕：无框通栏建筑标尺总览（带交点 + 光学十字准星）+ 双轨 OLED 示波器
    -------------------------------------------------------------------------- */
-body.theme-all-dark .act-growth .act-kicker,
-body.theme-all-dark .act-sophon .act-kicker,
-body.theme-all-dark .act-eng .act-kicker,
-body.theme-all-dark .note-num,
-body.theme-all-dark .dark-note-num,
-body.theme-all-dark .eng-kicker {
-  color: var(--te-signal);
-}
-
-body.theme-all-dark .editorial-head,
-body.theme-all-dark .eng-head {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-body.theme-all-dark .editorial-head h2,
-body.theme-all-dark .eng-head h2,
-body.theme-all-dark .eng-col h3,
-body.theme-all-dark .folio-head h3,
-body.theme-all-dark .folio-chart-meta strong,
-body.theme-all-dark .note-item h4,
-body.theme-all-dark .review-col h4,
-body.theme-all-dark .hm strong,
-body.theme-all-dark .review-col strong,
-body.theme-all-dark .eng-stat strong,
-body.theme-all-dark .footer-brand .px,
-body.theme-all-dark .footer-edu,
-body.theme-all-dark .contact-val,
-body.theme-all-dark .discipline-note strong {
-  color: var(--te-ink);
-}
-
-body.theme-all-dark .folio-chart-meta .sub-accent,
-body.theme-all-dark .folio-link-btn,
-body.theme-all-dark .review-col .review-col-link,
-body.theme-all-dark .film-plate-caption button,
-body.theme-all-dark .cover-frame-meta span,
-body.theme-all-dark .ret-metric-delta {
-  color: var(--te-signal);
-}
-
-body.theme-all-dark .hm span,
-body.theme-all-dark .note-item p,
-body.theme-all-dark .review-col p,
-body.theme-all-dark .eng-stat > span,
-body.theme-all-dark .eng-prose,
-body.theme-all-dark .discipline-note,
-body.theme-all-dark .footer-att,
-body.theme-all-dark .ext-case-link {
-  color: var(--te-ink-2);
-}
-
-body.theme-all-dark .folio-head span,
-body.theme-all-dark .folio-chart-meta .sub-muted,
-body.theme-all-dark .folio-foot span,
-body.theme-all-dark .review-index-head,
-body.theme-all-dark .eng-head-aside,
-body.theme-all-dark .eng-stat strong .px-sub,
-body.theme-all-dark .eng-col-foot,
-body.theme-all-dark .footer-brand .en,
-body.theme-all-dark .contact-key,
-body.theme-all-dark .contact-act,
-body.theme-all-dark .colophon {
-  color: var(--te-ink-3);
-}
-
-/* 第一幕：三块归属总览条 + 两条左右绝对齐平的独立轨道 */
 body.theme-all-dark .editorial-head--stacked {
   display: block;
-  padding-bottom: 48px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 body.theme-all-dark .editorial-title-row {
@@ -328,116 +368,279 @@ body.theme-all-dark .editorial-title-row {
   justify-content: space-between;
   align-items: flex-end;
   gap: 48px;
+  padding-bottom: 44px;
+}
+
+body.theme-all-dark .editorial-head h2,
+body.theme-all-dark .dark-head h2,
+body.theme-all-dark .eng-head h2 {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--te-ink);
 }
 
 body.theme-all-dark .editorial-head-note {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 8px;
-  font-size: 13px;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 300;
   color: var(--te-ink-3);
   text-align: right;
   padding-bottom: 4px;
 }
 
-body.theme-all-dark .editorial-head-note .px {
-  font-size: 12px;
-  color: var(--te-signal);
+body.theme-all-dark .editorial-head-note .note-accent {
+  color: var(--te-signal-hi);
+  letter-spacing: 0.02em;
 }
 
+/* 无框通栏建筑标尺三列总览 + Analogue 交点十字准星 */
 body.theme-all-dark .track-overview {
-  margin-top: 40px;
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  background: var(--te-cavity);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: 3px;
-  padding: 28px 32px;
-  box-shadow:
-    inset 0 2px 14px rgba(0, 0, 0, 0.85),
-    0 1px 0 rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--te-seam-strong);
+  border-bottom: 1px solid var(--te-seam);
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
 }
 
 body.theme-all-dark .to-col {
   position: relative;
-  padding: 0 28px;
+  padding: 36px 38px 38px;
 }
 
-body.theme-all-dark .to-col:first-child {
-  padding-left: 0;
-}
-
-body.theme-all-dark .to-col:last-child {
-  padding-right: 0;
-}
+body.theme-all-dark .to-col:first-child { padding-left: 0; }
+body.theme-all-dark .to-col:last-child { padding-right: 0; }
 
 body.theme-all-dark .to-col:not(:first-child) {
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 1px solid var(--te-seam);
+}
+
+/* Analogue 光学十字准星（交点微刻，极克制不喧宾夺主） */
+body.theme-all-dark .to-col:not(:first-child)::before,
+body.theme-all-dark .to-col:not(:first-child)::after,
+body.theme-all-dark .review-col:not(:first-child)::before,
+body.theme-all-dark .review-col:not(:first-child)::after,
+body.theme-all-dark .ret-metric:not(:first-child)::before,
+body.theme-all-dark .ret-metric:not(:first-child)::after {
+  content: '+';
+  position: absolute;
+  left: -4.5px;
+  font-family: var(--font-din);
+  font-size: 11px;
+  line-height: 1;
+  color: rgba(243, 239, 230, 0.34);
+  pointer-events: none;
+}
+
+body.theme-all-dark .to-col:not(:first-child)::before,
+body.theme-all-dark .review-col:not(:first-child)::before,
+body.theme-all-dark .ret-metric:not(:first-child)::before {
+  top: -6px;
+}
+
+body.theme-all-dark .to-col:not(:first-child)::after,
+body.theme-all-dark .review-col:not(:first-child)::after,
+body.theme-all-dark .ret-metric:not(:first-child)::after {
+  bottom: -6px;
 }
 
 body.theme-all-dark .to-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 12px;
-  line-height: 1;
+  letter-spacing: 0.04em;
   color: var(--te-ink-3);
 }
 
 body.theme-all-dark .to-col--accent .to-tag {
-  color: var(--te-signal);
+  color: var(--te-signal-hi);
 }
 
-body.theme-all-dark .to-col strong {
-  display: block;
-  margin-top: 14px;
-  font-size: 48px;
+body.theme-all-dark .to-figure {
+  margin-top: 20px;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
   line-height: 1;
+}
+
+body.theme-all-dark .to-figure strong {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 62px;
+  letter-spacing: -0.04em;
   color: var(--te-ink);
 }
 
-body.theme-all-dark .to-col strong.accent {
-  color: var(--te-signal);
-  text-shadow: 0 0 24px var(--te-signal-glow);
+body.theme-all-dark .to-figure .to-unit {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 300;
+  color: var(--te-ink-2);
+}
+
+body.theme-all-dark .to-figure .accent {
+  color: var(--te-signal-hi);
+  text-shadow: 0 0 26px var(--te-signal-glow);
 }
 
 body.theme-all-dark .to-col h4 {
-  margin-top: 14px;
-  font-size: 16px;
-  font-weight: 600;
+  margin-top: 18px;
+  font-size: 15px;
+  font-weight: 500;
   color: var(--te-ink);
 }
 
 body.theme-all-dark .to-col p {
   margin-top: 8px;
   font-size: 13px;
-  line-height: 1.72;
+  font-weight: 300;
+  line-height: 1.76;
   color: var(--te-ink-2);
 }
 
-/* 两条左右 100% 齐平的独立轨道 */
+body.theme-all-dark .inline-link {
+  color: var(--te-signal-hi);
+  border-bottom: 1px solid rgba(245, 130, 73, 0.42);
+  padding-bottom: 1px;
+  transition: opacity var(--t-fast) var(--ease-heavy);
+}
+
+body.theme-all-dark .inline-link:hover {
+  opacity: 0.80;
+}
+
+/* 两条左右齐平独立轨道：左侧唯一物理下凹 OLED 示波器 ↔ 右侧无框建筑规格栏 */
 body.theme-all-dark .track-row {
-  margin-top: 48px;
+  margin-top: 56px;
   display: grid;
-  grid-template-columns: 1.65fr 1fr;
-  gap: 48px;
+  grid-template-columns: 1.62fr 1fr;
+  gap: 0;
   align-items: stretch;
+}
+
+body.theme-all-dark .chart-folio {
+  position: relative;
+  background: var(--te-cavity);
+  border: 1px solid rgba(243, 239, 230, 0.11);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 2px 18px rgba(0, 0, 0, 0.92),
+    0 1px 0 rgba(243, 239, 230, 0.05);
+  margin-right: 48px;
 }
 
 body.theme-all-dark .chart-folio--single {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 30px 36px 26px;
+  padding: 28px 34px 24px;
 }
 
+body.theme-all-dark .folio-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(243, 239, 230, 0.08);
+}
+
+body.theme-all-dark .folio-head h3 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--te-ink);
+}
+
+body.theme-all-dark .folio-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--te-signal-hi);
+  white-space: nowrap;
+}
+
+body.theme-all-dark .folio-chart {
+  margin-top: 18px;
+}
+
+body.theme-all-dark .folio-chart-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+body.theme-all-dark .folio-chart-meta strong {
+  color: var(--te-ink-2);
+  font-weight: 400;
+}
+
+body.theme-all-dark .folio-chart-meta .sub-muted {
+  color: var(--te-ink-3);
+}
+
+body.theme-all-dark .folio-chart-meta .sub-accent {
+  color: var(--te-signal-hi);
+}
+
+body.theme-all-dark .interactive-svg {
+  cursor: crosshair;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+body.theme-all-dark .x-bar {
+  transition: fill 0.16s var(--ease-heavy), opacity 0.16s var(--ease-heavy);
+}
+
+body.theme-all-dark .x-bar.is-hovered {
+  fill: var(--te-signal-hi);
+}
+
+body.theme-all-dark .folio-foot {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(243, 239, 230, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--te-ink-3);
+}
+
+body.theme-all-dark .folio-link-btn {
+  color: var(--te-signal-hi);
+  font-weight: 400;
+  white-space: nowrap;
+  transition: opacity var(--t-fast) var(--ease-heavy);
+}
+
+body.theme-all-dark .folio-link-btn:hover {
+  opacity: 0.78;
+}
+
+/* 右侧无框建筑规格栏（彻底去盒子化） */
 body.theme-all-dark .track-panel {
-  background: rgba(255, 255, 255, 0.018);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 3px;
-  padding: 28px 30px;
+  padding: 2px 0 2px 46px;
+  border-left: 1px solid var(--te-seam);
+  background: transparent;
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  justify-content: space-between;
 }
 
 body.theme-all-dark .track-panel--with-cta {
@@ -445,270 +648,254 @@ body.theme-all-dark .track-panel--with-cta {
 }
 
 body.theme-all-dark .track-panel-head {
-  padding-bottom: 14px;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--te-seam);
 }
 
+body.theme-all-dark .note-num {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--te-signal-hi);
+}
+
 body.theme-all-dark .track-sub-item {
-  padding-top: 4px;
+  padding: 24px 0;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 14px;
+  align-items: start;
 }
 
 body.theme-all-dark .track-sub-item + .track-sub-item {
-  padding-top: 20px;
   border-top: 1px solid var(--te-seam);
+  padding-bottom: 4px;
 }
 
-body.theme-all-dark .track-sub-item h4 {
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.38;
-  letter-spacing: -0.015em;
-  color: var(--te-ink);
-}
-
-body.theme-all-dark .track-sub-item p {
-  margin-top: 8px;
-  font-size: 14px;
-  line-height: 1.78;
-  color: var(--te-ink-2);
-}
-
-body.theme-all-dark .track-panel--with-cta .track-sub-item {
-  margin-top: 18px;
-}
-
-/* 贯穿左右 100% 宽度的 CNC 水平分隔线 */
-body.theme-all-dark .track-seam {
-  margin: 44px 0 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.05) 0%,
-    rgba(255, 255, 255, 0.18) 20%,
-    rgba(255, 255, 255, 0.18) 80%,
-    rgba(255, 255, 255, 0.05) 100%
-  );
-  box-shadow: 0 -1px 0 #000000;
-}
-
-body.theme-all-dark .track-seam + .track-row {
-  margin-top: 44px;
-}
-
-body.theme-all-dark .review-index {
-  margin-top: 56px;
-}
-
-/* 第一幕 2×2 指标顶部瑞士精密短标（保留兼容） */
-body.theme-all-dark .head-metrics {
-  gap: 24px 34px;
-}
-
-body.theme-all-dark .hm {
-  position: relative;
-  padding-top: 15px;
-  border-top: 1px solid rgba(255, 255, 255, 0.10);
-}
-
-body.theme-all-dark .hm::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: 0;
-  width: 18px;
-  height: 2px;
-  background: rgba(243, 243, 239, 0.55);
-}
-
-body.theme-all-dark .hm:first-child::before {
-  background: var(--te-signal);
-  box-shadow: 0 0 8px rgba(242, 101, 34, 0.7);
-}
-
-/* 下凹式纯黑 OLED 数据仪器舱 + 四角微细光学十字对位刻度 */
-body.theme-all-dark .chart-folio {
-  position: relative;
-  background: var(--te-cavity);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  border-radius: 3px;
-  box-shadow:
-    inset 0 2px 18px rgba(0, 0, 0, 0.90),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 1px 0 rgba(255, 255, 255, 0.08),
-    0 22px 46px rgba(0, 0, 0, 0.45);
-}
-
-body.theme-all-dark .chart-folio::after {
-  content: '';
-  position: absolute;
-  inset: 9px;
-  pointer-events: none;
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.30)) top left / 8px 1px no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.30)) top left / 1px 8px no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.30)) top right / 8px 1px no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.30)) top right / 1px 8px no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.30)) bottom left / 8px 1px no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.30)) bottom left / 1px 8px no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.30)) bottom right / 8px 1px no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.30)) bottom right / 1px 8px no-repeat;
-}
-
-body.theme-all-dark .folio-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-body.theme-all-dark .folio-head,
-body.theme-all-dark .folio-foot,
-body.theme-all-dark .note-item,
-body.theme-all-dark .review-index,
-body.theme-all-dark .eng-stats,
-body.theme-all-dark .discipline-note,
-body.theme-all-dark .ext-case-wrap,
-body.theme-all-dark .colophon {
-  border-color: var(--te-seam);
-}
-
-body.theme-all-dark .folio-divider {
-  background: var(--te-seam);
-}
-
-body.theme-all-dark .folio-link-btn,
-body.theme-all-dark .review-col .review-col-link {
-  border-bottom-color: rgba(242, 101, 34, 0.48);
-}
-
-body.theme-all-dark .folio-link-btn:hover {
+body.theme-all-dark .track-sub-idx {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 400;
   color: var(--te-signal-hi);
-  border-bottom-color: var(--te-signal-hi);
+  line-height: 1.35;
 }
 
-/* 机加工阳极黑实体长键（彻底替代刺眼白块按钮） */
-body.theme-all-dark .note-proof-btn {
-  background: linear-gradient(180deg, var(--te-cap-top) 0%, var(--te-cap-bot) 100%);
+body.theme-all-dark .track-sub-body h4 {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 500;
   color: var(--te-ink);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 3px;
-  padding: 16px 20px;
-  box-shadow:
-    inset 0 1px 0 var(--te-specular),
-    0 1px 0 rgba(0, 0, 0, 0.85),
-    0 8px 20px rgba(0, 0, 0, 0.46);
-  transition: border-color var(--t-fast) var(--ease-out),
-              box-shadow var(--t-fast) var(--ease-out),
-              background var(--t-fast) var(--ease-out),
-              transform 0.12s var(--ease-out);
+  line-height: 1.45;
 }
 
-body.theme-all-dark .btn-label-group {
+body.theme-all-dark .track-sub-body p {
+  margin-top: 10px;
+  font-size: 13.5px;
+  font-weight: 300;
+  line-height: 1.84;
+  color: var(--te-ink-2);
+}
+
+/* 精密证据入口按键（保留唯一触感按键焦点） */
+body.theme-all-dark .note-proof-btn {
+  margin-top: 16px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 18px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--te-cap-top) 0%, var(--te-cap-bot) 100%);
+  border: 1px solid var(--te-seam-strong);
+  color: var(--te-ink);
+  font-size: 13px;
+  font-weight: 400;
+  box-shadow: inset 0 1px 0 var(--te-specular), 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: border-color var(--t-fast) var(--ease-heavy),
+              box-shadow var(--t-fast) var(--ease-heavy),
+              transform 0.14s var(--ease-heavy);
+}
+
+body.theme-all-dark .note-proof-btn .btn-label-group {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
 }
 
-body.theme-all-dark .btn-key-arrow {
-  color: var(--te-ink-2);
-  transition: color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+body.theme-all-dark .note-proof-btn .btn-key-arrow {
+  color: var(--te-signal-hi);
+  font-size: 14px;
 }
 
 body.theme-all-dark .note-proof-btn:hover {
-  background: linear-gradient(180deg, #252529 0%, #17171a 100%);
-  border-color: rgba(242, 101, 34, 0.72);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 0 22px rgba(242, 101, 34, 0.16),
-    0 10px 24px rgba(0, 0, 0, 0.52);
-  transform: translateY(-1px);
-}
-
-body.theme-all-dark .note-proof-btn:hover .btn-key-arrow {
-  color: var(--te-signal-hi);
-  transform: translate(2px, -2px);
+  border-color: rgba(227, 100, 40, 0.72);
+  box-shadow: inset 0 1px 0 rgba(243, 239, 230, 0.20), 0 0 18px rgba(227, 100, 40, 0.16);
 }
 
 body.theme-all-dark .note-proof-btn:active {
   transform: translateY(1px);
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.75);
 }
 
-/* 底部 3 列实测索引：精密顶部短标 */
+/* 贯穿左右 100% 宽度的建筑标尺线 */
+body.theme-all-dark .track-seam {
+  margin-top: 52px;
+  height: 1px;
+  background: var(--te-seam);
+}
+
+/* 第一幕底部：无框 3 列 AI 测评代表作标尺带 */
+body.theme-all-dark .review-index {
+  margin-top: 64px;
+  padding-top: 0;
+  border-top: none;
+}
+
+body.theme-all-dark .review-index-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 18px;
+  font-size: 12px;
+  color: var(--te-ink-3);
+}
+
 body.theme-all-dark .review-index-links {
-  color: var(--te-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+}
+
+body.theme-all-dark .review-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--te-seam-strong);
+  border-bottom: 1px solid var(--te-seam);
 }
 
 body.theme-all-dark .review-col {
   position: relative;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 32px 36px 34px;
+  border-top: none;
 }
 
-body.theme-all-dark .review-col::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: 0;
-  width: 16px;
-  height: 2px;
-  background: rgba(243, 243, 239, 0.38);
+body.theme-all-dark .review-col:first-child { padding-left: 0; }
+body.theme-all-dark .review-col:last-child { padding-right: 0; }
+
+body.theme-all-dark .review-col:not(:first-child) {
+  border-left: 1px solid var(--te-seam);
 }
 
-body.theme-all-dark .review-col:last-child::before {
-  background: var(--te-signal);
+body.theme-all-dark .review-fig {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  line-height: 1;
 }
 
-body.theme-all-dark .inline-link,
-body.theme-all-dark .ext-case-link {
-  border-bottom-color: rgba(243, 243, 239, 0.28);
+body.theme-all-dark .review-fig strong {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 46px;
+  letter-spacing: -0.03em;
+  color: var(--te-ink);
 }
 
-body.theme-all-dark .inline-link:hover,
-body.theme-all-dark .ext-case-link:hover {
+body.theme-all-dark .review-fig span {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--te-ink-2);
+}
+
+body.theme-all-dark .review-fig .accent {
   color: var(--te-signal-hi);
-  border-bottom-color: var(--te-signal-hi);
+  text-shadow: 0 0 22px var(--te-signal-glow);
+}
+
+body.theme-all-dark .review-col h4 {
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--te-ink);
+}
+
+body.theme-all-dark .review-col p {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.78;
+  color: var(--te-ink-2);
+}
+
+body.theme-all-dark .review-col-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 12px;
 }
 
 /* --------------------------------------------------------------------------
-   第二幕：金属装裱剧照 + 凹槽实体拨片 + 四通道遥测托盘
+   第二幕：深黑暗房《三体·智子》（纯净静帧 + 无框四列标尺留存对照）
    -------------------------------------------------------------------------- */
 body.theme-all-dark .film-plate-btn {
-  padding: 10px;
-  background: var(--te-cavity);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 3px;
-  box-shadow:
-    inset 0 2px 14px rgba(0, 0, 0, 0.90),
-    0 1px 0 rgba(255, 255, 255, 0.07),
-    0 24px 56px rgba(0, 0, 0, 0.56);
+  border: 1px solid rgba(243, 239, 230, 0.12);
+  background: #000000;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
 }
 
-body.theme-all-dark .film-plate-btn img {
-  border-radius: 1px;
+body.theme-all-dark .film-plate-caption {
+  color: var(--te-ink-3);
+  font-weight: 300;
 }
 
-/* V6 / V7 下凹式硬件拨片轨道 */
+body.theme-all-dark .film-plate-caption button {
+  color: var(--te-signal-hi);
+  font-size: 12px;
+}
+
+body.theme-all-dark .dark-head {
+  border-bottom: 1px solid var(--te-seam);
+}
+
+body.theme-all-dark .dark-head-meta {
+  color: var(--te-ink-3);
+  font-weight: 300;
+}
+
+body.theme-all-dark .retention-bar {
+  border-bottom: none;
+  padding-bottom: 24px;
+}
+
+body.theme-all-dark .retention-title h3 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--te-ink);
+}
+
+body.theme-all-dark .retention-title span {
+  color: var(--te-ink-3);
+  font-weight: 300;
+}
+
 body.theme-all-dark .ver-switch {
   background: var(--te-cavity);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 3px;
-  padding: 4px;
-  gap: 4px;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.88);
+  border: 1px solid var(--te-seam-strong);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
 }
 
 body.theme-all-dark .ver-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 16px;
-  border-radius: 2px;
-  border: 1px solid transparent;
+  gap: 7px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  font-size: 12px;
   color: var(--te-ink-3);
-  transition: color var(--t-fast) var(--ease-out),
-              background var(--t-fast) var(--ease-out),
-              border-color var(--t-fast) var(--ease-out),
-              box-shadow var(--t-fast) var(--ease-out);
+  transition: color var(--t-fast) var(--ease-heavy),
+              background-color var(--t-fast) var(--ease-heavy);
 }
 
 body.theme-all-dark .ver-btn::before {
@@ -716,106 +903,225 @@ body.theme-all-dark .ver-btn::before {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: rgba(243, 243, 239, 0.18);
-  transition: background-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
-}
-
-body.theme-all-dark .ver-btn:hover {
-  color: var(--te-ink);
+  background: rgba(243, 239, 230, 0.20);
 }
 
 body.theme-all-dark .ver-btn[aria-selected="true"] {
-  background: linear-gradient(180deg, #26262a 0%, #18181b 100%);
-  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(243, 239, 230, 0.09);
   color: var(--te-ink);
   font-weight: 500;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 6px rgba(0, 0, 0, 0.65);
 }
 
 body.theme-all-dark .ver-btn[aria-selected="true"]::before {
   background: var(--te-signal-hi);
-  box-shadow: 0 0 8px rgba(242, 101, 34, 0.9);
+  box-shadow: 0 0 8px rgba(227, 100, 40, 0.9);
 }
 
-/* 四通道留存遥测托盘（数学等距垂直通道分隔线） */
-body.theme-all-dark .retention-bar {
-  border-bottom: none;
-  padding-bottom: 18px;
-}
-
+/* 无框通栏四列标尺留存跃迁带 + 交点 + 光学准星 */
 body.theme-all-dark .retention-grid {
-  background: var(--te-cavity);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: 3px;
-  padding: 36px 32px 34px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 0;
-  box-shadow:
-    inset 0 2px 16px rgba(0, 0, 0, 0.88),
-    0 1px 0 rgba(255, 255, 255, 0.06);
+  padding: 0;
+  border-top: 1px solid var(--te-seam-strong);
+  border-bottom: 1px solid var(--te-seam);
+  background: transparent;
 }
 
-body.theme-all-dark .retention-grid > * {
-  padding: 0 28px;
+body.theme-all-dark .ret-metric {
+  position: relative;
+  padding: 34px 30px 36px;
 }
 
-body.theme-all-dark .retention-grid > *:first-child {
-  padding-left: 0;
+body.theme-all-dark .ret-metric:first-child { padding-left: 0; }
+body.theme-all-dark .ret-metric:last-child { padding-right: 0; }
+
+body.theme-all-dark .ret-metric:not(:first-child) {
+  border-left: 1px solid var(--te-seam);
 }
 
-body.theme-all-dark .retention-grid > *:last-child {
-  padding-right: 0;
+body.theme-all-dark .ret-metric-label {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--te-ink-2);
 }
 
-body.theme-all-dark .retention-grid > *:not(:first-child) {
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
+body.theme-all-dark .ret-metric-prev {
+  margin-top: 10px;
+  font-family: var(--font-din);
+  font-variation-settings: "wght" 380, "wdth" 96;
+  font-size: 12px;
+  color: var(--te-ink-3);
 }
 
-/* 眼睛封面硬件展台装裱 */
+body.theme-all-dark .ret-metric-val {
+  margin-top: 14px;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--te-ink);
+}
+
+body.theme-all-dark .ret-metric-val.is-accent {
+  color: var(--te-signal-hi);
+  text-shadow: 0 0 26px var(--te-signal-glow);
+}
+
+body.theme-all-dark .ret-metric-delta {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--te-signal-hi);
+}
+
+body.theme-all-dark .ret-metric-delta.is-muted {
+  color: var(--te-ink-3);
+}
+
+body.theme-all-dark .ret-metric-note {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.74;
+  color: var(--te-ink-2);
+}
+
+body.theme-all-dark .retention-attribution {
+  font-weight: 300;
+  color: var(--te-ink-3);
+}
+
+body.theme-all-dark .dark-note-num {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--te-signal-hi);
+}
+
+body.theme-all-dark .dark-note-item {
+  border-bottom: 1px solid var(--te-seam);
+}
+
+body.theme-all-dark .dark-note-item h4 {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--te-ink);
+}
+
+body.theme-all-dark .dark-note-item p {
+  font-weight: 300;
+  color: var(--te-ink-2);
+}
+
 body.theme-all-dark .cover-frame {
-  background: var(--te-chassis);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 3px;
+  background: var(--te-cavity);
+  border: 1px solid var(--te-seam-strong);
   padding: 16px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.10),
-    0 20px 44px rgba(0, 0, 0, 0.55);
 }
 
-body.theme-all-dark .cover-frame-btn {
-  background: var(--te-cavity);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+body.theme-all-dark .cover-frame-meta strong {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--te-ink);
+}
+
+body.theme-all-dark .cover-frame-meta span {
+  color: var(--te-signal-hi);
+  font-size: 12px;
 }
 
 /* --------------------------------------------------------------------------
-   第三幕：下凹式代码 OLED 舱 + 统一骨白/信号橙工程美学 + 精密三线表
+   第三幕：暗房工程档案（无框双栏标尺 + 下凹代码舱 + 学术三线表）
    -------------------------------------------------------------------------- */
+body.theme-all-dark .eng-head {
+  border-bottom: 1px solid var(--te-seam-strong);
+}
+
+body.theme-all-dark .eng-head-aside {
+  color: var(--te-ink-3);
+  font-weight: 300;
+}
+
+body.theme-all-dark .eng-ledger {
+  gap: 0;
+}
+
 body.theme-all-dark .eng-col-left {
-  border-right-color: var(--te-seam);
+  padding-right: 54px;
+  border-right: 1px solid var(--te-seam);
+}
+
+body.theme-all-dark .eng-col-right {
+  padding-left: 54px;
+}
+
+body.theme-all-dark .eng-kicker {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--te-signal-hi);
+}
+
+body.theme-all-dark .eng-col h3 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--te-ink);
+}
+
+body.theme-all-dark .eng-stat strong {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 50px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--te-ink);
+}
+
+body.theme-all-dark .eng-stat strong.accent {
+  color: var(--te-signal-hi);
+  text-shadow: 0 0 24px var(--te-signal-glow);
+}
+
+body.theme-all-dark .eng-stat .stat-sub {
+  font-family: var(--font-din);
+  font-size: 22px;
+  color: var(--te-ink-3);
+  margin-left: 3px;
+}
+
+body.theme-all-dark .eng-stat > span {
+  color: var(--te-ink-2);
+  font-weight: 300;
+}
+
+body.theme-all-dark .eng-prose {
+  font-weight: 300;
+  color: var(--te-ink-2);
 }
 
 body.theme-all-dark .eng-prose code,
 body.theme-all-dark .discipline-note code {
-  background: var(--te-cavity);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: 2px;
-  padding: 1px 7px;
+  background: rgba(243, 239, 230, 0.06);
+  border: 1px solid var(--te-seam);
   color: var(--te-ink);
+  border-radius: 2px;
+  padding: 1px 6px;
 }
 
+/* 下凹式代码舱（唯一物理凹腔） */
 body.theme-all-dark .diff-plate {
-  position: relative;
   background: var(--te-cavity);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  border-left: 2px solid var(--te-signal);
-  border-radius: 3px;
-  padding: 20px 24px 22px;
-  box-shadow:
-    inset 0 2px 16px rgba(0, 0, 0, 0.88),
-    0 1px 0 rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(243, 239, 230, 0.11);
+  border-radius: 2px;
+  box-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
 }
 
 body.theme-all-dark .diff-plate-head {
-  border-bottom-color: rgba(255, 255, 255, 0.08);
+  background: rgba(243, 239, 230, 0.025);
+  border-bottom: 1px solid rgba(243, 239, 230, 0.08);
+  padding: 12px 18px;
 }
 
 body.theme-all-dark .diff-plate-head strong {
@@ -823,9 +1129,12 @@ body.theme-all-dark .diff-plate-head strong {
   align-items: center;
   gap: 8px;
   color: var(--te-ink);
+  font-weight: 400;
+  font-size: 12px;
 }
 
-body.theme-all-dark .diff-plate-head span {
+body.theme-all-dark .diff-plate-head .din {
+  font-size: 11px;
   color: var(--te-ink-3);
 }
 
@@ -833,72 +1142,117 @@ body.theme-all-dark .diff-code {
   color: var(--te-ink);
 }
 
-/* 去除薄荷绿：逻辑主线骨白 + 工业信号橙行首符号 + 钛灰注释 */
-body.theme-all-dark .diff-code .d-add {
-  color: var(--te-ink);
-}
-
 body.theme-all-dark .diff-code .d-sign {
   color: var(--te-signal-hi);
-  font-weight: 600;
 }
 
 body.theme-all-dark .diff-code .d-cmt {
-  color: rgba(243, 243, 239, 0.42);
+  color: var(--te-ink-3);
 }
 
-/* Gemma 4 学术三线表 */
-body.theme-all-dark .three-line-table thead th {
-  color: var(--te-ink);
-  border-top: 1.5px solid rgba(243, 243, 239, 0.42);
-  border-bottom: 1px solid rgba(243, 243, 239, 0.20);
+body.theme-all-dark .three-line-table {
+  border-top: 1px solid var(--te-seam-strong);
+  border-bottom: 1px solid var(--te-seam-strong);
 }
 
-body.theme-all-dark .three-line-table tbody td {
+body.theme-all-dark .three-line-table th {
+  color: var(--te-ink-3);
+  border-bottom: 1px solid var(--te-seam);
+  font-weight: 400;
+}
+
+body.theme-all-dark .three-line-table td {
   color: var(--te-ink-2);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(243, 239, 230, 0.06);
+  font-weight: 300;
 }
 
-body.theme-all-dark .three-line-table tbody tr:last-child td {
-  border-bottom: 1.5px solid rgba(243, 243, 239, 0.42);
+body.theme-all-dark .three-line-table tr.row-best {
+  background: rgba(227, 100, 40, 0.09);
 }
 
-body.theme-all-dark .three-line-table tbody tr.row-best td {
+body.theme-all-dark .three-line-table tr.row-best td {
   color: var(--te-ink);
-  background: rgba(242, 101, 34, 0.07);
+  font-weight: 400;
 }
 
-body.theme-all-dark .three-line-table tbody tr.row-best td:first-child {
-  padding-left: 10px;
-}
-
-body.theme-all-dark .three-line-table tbody tr.row-best td:last-child {
-  padding-right: 10px;
+body.theme-all-dark .three-line-table tr.row-best td:last-child {
   color: var(--te-signal-hi);
 }
 
+body.theme-all-dark .discipline-note {
+  font-weight: 300;
+  color: var(--te-ink-2);
+}
+
+body.theme-all-dark .discipline-note strong {
+  color: var(--te-ink);
+  font-weight: 500;
+}
+
+body.theme-all-dark .eng-col-foot {
+  border-top: 1px solid var(--te-seam);
+  color: var(--te-ink-3);
+}
+
 /* --------------------------------------------------------------------------
-   终章联络底栏（下凹式联络接线板）+ 统一质感证据抽屉
+   终章联络底栏（无框标尺联络行 + 统一暗房证据抽屉）
    -------------------------------------------------------------------------- */
 body.theme-all-dark .footer-grid {
   border-top: none;
   padding-top: 68px;
 }
 
+body.theme-all-dark .footer-brand .brand-serif {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--te-ink);
+}
+
+body.theme-all-dark .footer-brand .en {
+  font-size: 14px;
+  color: var(--te-ink-3);
+  letter-spacing: 0.08em;
+}
+
+body.theme-all-dark .footer-edu {
+  color: var(--te-ink);
+  font-weight: 400;
+}
+
+body.theme-all-dark .footer-att {
+  color: var(--te-ink-2);
+  font-weight: 300;
+}
+
+body.theme-all-dark .ext-case-link {
+  color: var(--te-ink-2);
+  border-bottom: 1px solid var(--te-seam-strong);
+  padding-bottom: 3px;
+  transition: color var(--t-fast) var(--ease-heavy), border-color var(--t-fast) var(--ease-heavy);
+}
+
+body.theme-all-dark .ext-case-link:hover {
+  color: var(--te-signal-hi);
+  border-bottom-color: var(--te-signal);
+}
+
+/* 无框标尺联络行（告别黑盒子边框感） */
 body.theme-all-dark .contact-ledger {
-  background: var(--te-cavity);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: 3px;
-  overflow: hidden;
-  box-shadow:
-    inset 0 2px 12px rgba(0, 0, 0, 0.85),
-    0 1px 0 rgba(255, 255, 255, 0.06);
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--te-seam-strong);
+  border-bottom: 1px solid var(--te-seam);
+  box-shadow: none;
+  border-radius: 0;
 }
 
 body.theme-all-dark .contact-row {
-  padding: 17px 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  transition: background-color var(--t-fast) var(--ease-out);
+  padding: 18px 8px;
+  border-bottom: 1px solid var(--te-seam);
+  transition: background-color var(--t-fast) var(--ease-heavy), padding-left var(--t-fast) var(--ease-heavy);
 }
 
 body.theme-all-dark .contact-row:last-child {
@@ -906,50 +1260,87 @@ body.theme-all-dark .contact-row:last-child {
 }
 
 body.theme-all-dark .contact-row:hover {
-  background: rgba(242, 101, 34, 0.08);
+  background: rgba(243, 239, 230, 0.03);
+  padding-left: 14px;
+}
+
+body.theme-all-dark .contact-key {
+  color: var(--te-ink-3);
+  font-weight: 300;
+}
+
+body.theme-all-dark .contact-val {
+  color: var(--te-ink);
+  font-size: 15px;
+}
+
+body.theme-all-dark .contact-act {
+  color: var(--te-ink-3);
+  font-size: 12px;
 }
 
 body.theme-all-dark .contact-row:hover .contact-act {
   color: var(--te-signal-hi);
 }
 
-/* 证据抽屉灯箱与复制轻提示完全对齐硬件色温 */
+body.theme-all-dark .colophon {
+  border-top: 1px solid var(--te-seam);
+  color: var(--te-ink-3);
+  font-weight: 300;
+}
+
+/* 高清证据抽屉与复制提示对齐暖暗房色温 */
 body.theme-all-dark .proof-drawer {
-  background: rgba(7, 7, 8, 0.96);
+  background: rgba(7, 6, 5, 0.96);
 }
 
 body.theme-all-dark .drawer-top {
-  background: rgba(16, 16, 17, 0.90);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(15, 14, 13, 0.92);
+  border-bottom: 1px solid var(--te-seam);
+}
+
+body.theme-all-dark .drawer-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--te-ink);
+}
+
+body.theme-all-dark .drawer-sub {
+  color: var(--te-ink-3);
 }
 
 body.theme-all-dark .drawer-tab,
 body.theme-all-dark .drawer-nav-btn,
 body.theme-all-dark .drawer-close-btn {
-  background: linear-gradient(180deg, var(--te-cap-top) 0%, var(--te-cap-bot) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 3px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  background: rgba(243, 239, 230, 0.03);
+  border: 1px solid var(--te-seam-strong);
+  border-radius: 2px;
+  color: var(--te-ink-2);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  transition: border-color var(--t-fast) var(--ease-heavy),
+              color var(--t-fast) var(--ease-heavy),
+              background-color var(--t-fast) var(--ease-heavy);
 }
 
 body.theme-all-dark .drawer-tab[aria-selected="true"] {
   background: var(--te-signal);
   border-color: var(--te-signal-hi);
-  color: #050506;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 14px rgba(242, 101, 34, 0.35);
+  color: #050504;
+  font-weight: 500;
 }
 
 body.theme-all-dark .drawer-img-shell {
   background: var(--te-cavity);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 3px;
-  box-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.9), 0 24px 64px rgba(0, 0, 0, 0.65);
+  border: 1px solid var(--te-seam-strong);
+  border-radius: 2px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
 }
 
 body.theme-all-dark .copy-toast {
-  background: linear-gradient(180deg, #222226 0%, #151518 100%);
+  background: #171514;
   color: var(--te-ink);
-  border: 1px solid rgba(242, 101, 34, 0.55);
-  border-radius: 3px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 12px 32px rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(227, 100, 40, 0.62);
+  border-radius: 2px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
 }

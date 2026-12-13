@@ -5,7 +5,45 @@
   if (!DATA) return;
 
   /* ========================================================================
-     1. 自适应吸顶导航（暗影 / 象牙主题实时切换 + 当前章节高亮）
+     0. 极轻机械阻尼微响（纯 Web Audio API 合成，零外部音频，严格跟随原声开关）
+     ======================================================================== */
+  let audioCtx = null;
+  function playTactileClick(soft) {
+    const bgm = document.getElementById('bgm-audio');
+    if (!bgm || bgm.paused) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(soft ? 620 : 880, now);
+      osc.frequency.exponentialRampToValueAtTime(160, now + 0.022);
+
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(soft ? 900 : 1250, now);
+      filter.Q.setValueAtTime(1.4, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(soft ? 0.032 : 0.048, now + 0.003);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.026);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.03);
+    } catch (_) {}
+  }
+
+  /* ========================================================================
+     1. 自适应吸顶导航（当前章节高亮）
      ======================================================================== */
   const siteNav = document.getElementById('site-nav');
   const themedSections = Array.from(document.querySelectorAll('[data-theme]'));
@@ -55,7 +93,7 @@
   const reelCaptionEl = document.getElementById('cinema-caption-text');
   const reelProgressBar = document.getElementById('cinema-progress-bar');
 
-  let currentReelIdx = 0; // 默认 01 水滴击穿舰队起播
+  let currentReelIdx = 0;
 
   function activateReel(idx, shouldPlay) {
     const targetIdx = (idx + reelLayers.length) % reelLayers.length;
@@ -93,7 +131,10 @@
   reelTabs.forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.getAttribute('data-reel-idx'));
-      if (!Number.isNaN(idx)) activateReel(idx, true);
+      if (!Number.isNaN(idx)) {
+        playTactileClick(false);
+        activateReel(idx, true);
+      }
     });
   });
 
@@ -115,7 +156,7 @@
   activateReel(0, true);
 
   /* ========================================================================
-     3. 智子原声背景配乐控制器（03:06 校准循环轨 · 平滑淡入淡出）
+     3. 智子原声背景配乐控制器（默认起播 + 首次交互无缝解锁）
      ======================================================================== */
   const bgmAudio = document.getElementById('bgm-audio');
   const audioToggleBtn = document.getElementById('audio-toggle');
@@ -249,14 +290,176 @@
     }
   });
 
-  /* 默认起播；如遇浏览器冷启动拦截，则在页面首次交互或微信桥就绪时无缝起播 */
   startAudio(true);
   document.addEventListener('WeixinJSBridgeReady', () => {
     if (!userMutedManually) startAudio(true);
   }, false);
 
   /* ========================================================================
-     4. 第二幕：《三体·智子》V6 / V7 巨幅点阵留存跃迁切换
+     4. 60fps SVG 示波器跟手扫描游标（轨道 A 柱面磁吸 + 轨道 B 曲线数学求交）
+     ======================================================================== */
+  function initXPulseScrubber() {
+    const svg = document.getElementById('svg-x-pulse');
+    const readout = document.getElementById('x-scrubber-readout');
+    const crosshair = document.getElementById('x-crosshair');
+    const dot = document.getElementById('x-focus-dot');
+    if (!svg || !readout || !crosshair || !dot) return;
+
+    const bars = Array.from(svg.querySelectorAll('.x-bar')).map((el) => ({
+      el,
+      cx: Number(el.getAttribute('data-cx')),
+      top: Number(el.getAttribute('data-top')),
+      date: el.getAttribute('data-date') || '',
+      note: el.getAttribute('data-note') || '',
+      proofIdx: el.getAttribute('data-proof-idx')
+    }));
+    if (!bars.length) return;
+
+    const defaultText = readout.textContent;
+    let activeBar = null;
+    let rafId = 0;
+
+    function focusBar(bar) {
+      if (activeBar === bar) return;
+      if (activeBar) activeBar.el.classList.remove('is-hovered');
+      activeBar = bar;
+      bar.el.classList.add('is-hovered');
+      crosshair.setAttribute('x1', String(bar.cx));
+      crosshair.setAttribute('x2', String(bar.cx));
+      dot.setAttribute('cx', String(bar.cx));
+      dot.setAttribute('cy', String(bar.top));
+      readout.textContent = `${bar.date} · ${bar.note}`;
+    }
+
+    function resetBar() {
+      if (activeBar) {
+        activeBar.el.classList.remove('is-hovered');
+        activeBar = null;
+      }
+      crosshair.setAttribute('x1', '388');
+      crosshair.setAttribute('x2', '388');
+      dot.setAttribute('cx', '388');
+      dot.setAttribute('cy', '44');
+      readout.textContent = defaultText;
+    }
+
+    svg.addEventListener('pointermove', (e) => {
+      const clientX = e.clientX;
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const rect = svg.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const svgX = ((clientX - rect.left) / rect.width) * 680;
+        let nearest = bars[0];
+        let minDist = Math.abs(svgX - nearest.cx);
+        for (let i = 1; i < bars.length; i += 1) {
+          const d = Math.abs(svgX - bars[i].cx);
+          if (d < minDist) {
+            minDist = d;
+            nearest = bars[i];
+          }
+        }
+        focusBar(nearest);
+      });
+    }, { passive: true });
+
+    svg.addEventListener('pointerleave', () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      resetBar();
+    });
+
+    svg.addEventListener('click', () => {
+      if (activeBar && activeBar.proofIdx !== null && activeBar.proofIdx !== '') {
+        playTactileClick(false);
+        openGalleryDrawer(Number(activeBar.proofIdx));
+      }
+    });
+  }
+
+  function initGeminiCurveScrubber() {
+    const svg = document.getElementById('svg-gemini-curve');
+    const path = document.getElementById('g-curve-path');
+    const readout = document.getElementById('g-scrubber-readout');
+    const crosshair = document.getElementById('g-crosshair');
+    const dot = document.getElementById('g-focus-dot');
+    const halo = document.getElementById('g-focus-halo');
+    if (!svg || !path || !readout || !crosshair || !dot) return;
+
+    const totalLen = path.getTotalLength();
+    const samples = [];
+    const N = 120;
+    for (let i = 0; i <= N; i += 1) {
+      const pt = path.getPointAtLength((i / N) * totalLen);
+      samples.push({ x: pt.x, y: pt.y });
+    }
+
+    const defaultText = readout.textContent;
+    let rafId = 0;
+
+    function describeTime(svgX) {
+      const ratio = Math.max(0, Math.min(1, (svgX - 45) / (650 - 45)));
+      const totalMins = Math.round(3 * 60 + ratio * 17 * 60);
+      const hh = String(Math.floor(totalMins / 60)).padStart(2, '0');
+      const mm = String(Math.floor((totalMins % 60) / 10) * 10).padStart(2, '0');
+      if (ratio < 0.16) return `${hh}:${mm} · 发布当日首测上线起跑`;
+      if (ratio < 0.42) return `${hh}:${mm} · 新模型自然搜索流爬坡`;
+      if (ratio < 0.78) return `${hh}:${mm} · 推荐流放量，逼近热点榜`;
+      if (ratio < 0.91) return `19:00 附近 · 单小时峰值 11.6 万播`;
+      return `20:00 · 16h 累计 76.2 万播 / 3.47 万赞（抖音社会榜第 37）`;
+    }
+
+    svg.addEventListener('pointermove', (e) => {
+      const clientX = e.clientX;
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const rect = svg.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const svgX = Math.max(45, Math.min(650, ((clientX - rect.left) / rect.width) * 680));
+        let nearest = samples[0];
+        let minDist = Math.abs(svgX - nearest.x);
+        for (let i = 1; i < samples.length; i += 1) {
+          const d = Math.abs(svgX - samples[i].x);
+          if (d < minDist) {
+            minDist = d;
+            nearest = samples[i];
+          }
+        }
+        crosshair.setAttribute('x1', nearest.x.toFixed(1));
+        crosshair.setAttribute('x2', nearest.x.toFixed(1));
+        dot.setAttribute('cx', nearest.x.toFixed(1));
+        dot.setAttribute('cy', nearest.y.toFixed(1));
+        if (halo) {
+          halo.setAttribute('cx', nearest.x.toFixed(1));
+          halo.setAttribute('cy', nearest.y.toFixed(1));
+        }
+        readout.textContent = describeTime(nearest.x);
+      });
+    }, { passive: true });
+
+    svg.addEventListener('pointerleave', () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      crosshair.setAttribute('x1', '580');
+      crosshair.setAttribute('x2', '580');
+      dot.setAttribute('cx', '580');
+      dot.setAttribute('cy', '24');
+      if (halo) {
+        halo.setAttribute('cx', '580');
+        halo.setAttribute('cy', '24');
+      }
+      readout.textContent = defaultText;
+    });
+  }
+
+  /* ========================================================================
+     5. 第二幕：《三体·智子》V6 / V7 编辑衬线留存跃迁切换
      ======================================================================== */
   const verButtons = Array.from(document.querySelectorAll('[data-sophon-ver]'));
   const retentionMetaEl = document.getElementById('sophon-ver-meta');
@@ -277,9 +480,9 @@
     retentionGridEl.innerHTML = pack.metrics.map((m) => `
       <div class="ret-metric">
         <div class="ret-metric-label">${m.label}</div>
-        <div class="ret-metric-prev px">${m.prev}</div>
-        <div class="ret-metric-val px${m.accent ? ' is-accent' : ''}">${m.value}</div>
-        <div class="ret-metric-delta px${m.deltaMuted ? ' is-muted' : ''}">${m.delta}</div>
+        <div class="ret-metric-prev">${m.prev}</div>
+        <div class="ret-metric-val${m.accent ? ' is-accent' : ''}">${m.value}</div>
+        <div class="ret-metric-delta${m.deltaMuted ? ' is-muted' : ''}">${m.delta}</div>
         <p class="ret-metric-note">${m.note}</p>
       </div>
     `).join('');
@@ -288,14 +491,17 @@
   verButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const ver = btn.getAttribute('data-sophon-ver');
-      if (ver) renderSophonVersion(ver);
+      if (ver) {
+        playTactileClick(false);
+        renderSophonVersion(ver);
+      }
     });
   });
 
   renderSophonVersion('v7');
 
   /* ========================================================================
-     5. 多图可切换高清证据抽屉（支持第一幕 3 图连切 + 单图高清剧照放大）
+     6. 多图可切换高清证据抽屉（支持第一幕 3 图连切 + 单图高清剧照放大）
      ======================================================================== */
   const drawer = document.getElementById('proof-drawer');
   const drawerTitle = document.getElementById('drawer-title');
@@ -306,7 +512,7 @@
   const drawerNextBtn = document.getElementById('drawer-next');
   const drawerCloseBtn = document.getElementById('drawer-close');
 
-  let drawerMode = 'gallery'; // 'gallery' | 'single'
+  let drawerMode = 'gallery';
   let drawerIndex = 0;
 
   function renderGalleryItem(idx) {
@@ -358,7 +564,7 @@
 
   if (drawerTabsWrap) {
     drawerTabsWrap.innerHTML = DATA.proofGallery.map((item, i) => `
-      <button type="button" class="drawer-tab px" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" data-gallery-idx="${i}">
+      <button type="button" class="drawer-tab" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" data-gallery-idx="${i}">
         ${item.tab}
       </button>
     `).join('');
@@ -366,12 +572,14 @@
     drawerTabsWrap.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-gallery-idx]');
       if (!btn) return;
+      playTactileClick(true);
       renderGalleryItem(Number(btn.getAttribute('data-gallery-idx')));
     });
   }
 
   document.querySelectorAll('[data-open-proof-gallery]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      playTactileClick(false);
       const start = Number(btn.getAttribute('data-open-proof-gallery')) || 0;
       openGalleryDrawer(start);
     });
@@ -379,6 +587,7 @@
 
   document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      playTactileClick(true);
       openSingleDrawer(
         btn.getAttribute('data-lightbox-src'),
         btn.getAttribute('data-lightbox-title'),
@@ -389,16 +598,21 @@
 
   if (drawerPrevBtn) {
     drawerPrevBtn.addEventListener('click', () => {
+      playTactileClick(true);
       if (drawerMode === 'gallery') renderGalleryItem(drawerIndex - 1);
     });
   }
   if (drawerNextBtn) {
     drawerNextBtn.addEventListener('click', () => {
+      playTactileClick(true);
       if (drawerMode === 'gallery') renderGalleryItem(drawerIndex + 1);
     });
   }
   if (drawerCloseBtn) {
-    drawerCloseBtn.addEventListener('click', closeDrawer);
+    drawerCloseBtn.addEventListener('click', () => {
+      playTactileClick(true);
+      closeDrawer();
+    });
   }
   if (drawer) {
     drawer.addEventListener('click', (e) => {
@@ -419,8 +633,11 @@
     }
   });
 
+  initXPulseScrubber();
+  initGeminiCurveScrubber();
+
   /* ========================================================================
-     6. 一键复制联络信息 + 轻提示
+     7. 一键复制联络信息 + 轻提示
      ======================================================================== */
   const toastEl = document.getElementById('copy-toast');
   let toastTimer = null;
@@ -437,6 +654,7 @@
 
   document.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
+      playTactileClick(true);
       const value = btn.getAttribute('data-copy');
       const label = btn.getAttribute('data-copy-label') || '内容';
       try {
@@ -456,7 +674,7 @@
   });
 
   /* ========================================================================
-     7. 克制 GSAP 滚屏浮现（严格保护可见性，绝不卡死在 opacity: 0）
+     8. 克制阻尼 GSAP 滚屏浮现（绝不卡死在 opacity: 0）
      ======================================================================== */
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!prefersReduced && window.gsap && window.ScrollTrigger) {
@@ -464,12 +682,12 @@
     document.querySelectorAll('.reveal').forEach((el) => {
       window.gsap.fromTo(
         el,
-        { y: 22, opacity: 0.92 },
+        { y: 18, opacity: 0.94 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.68,
-          ease: 'power2.out',
+          duration: 0.72,
+          ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: el,

@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>程润泽 Runze Cheng · 多 Agent 编排与内容增长作品集</title>
   <meta name="description" content="程润泽（Runze Cheng）个人作品集：海外 X（推特）自动化推文 140 万曝光，与全网视频 200 万+ 播放（AI 测评 170 万+、Vibe 知识大赏《三体·智子》30.5 万独立核算），以及小米开源修复与 Gemma 4 定量评测。">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050506'/%3E%3Crect x='6' y='6' width='20' height='20' fill='none' stroke='%23f26522' stroke-width='2'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%23f26522'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/tokens.css?v=20261214b">
-  <link rel="stylesheet" href="css/main.css?v=20261214b">
-  <link rel="stylesheet" href="css/dark.css?v=20261214b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050504'/%3E%3Crect x='6' y='6' width='20' height='20' fill='none' stroke='%23e36428' stroke-width='2'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%23e36428'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/tokens.css?v=20261214c">
+  <link rel="stylesheet" href="css/main.css?v=20261214c">
+  <link rel="stylesheet" href="css/dark.css?v=20261214c">
 </head>
 <body class="theme-all-dark">
 
-  <!-- 吸顶导航（全程哑光阳极炭黑玻璃） -->
+  <!-- 吸顶暗房画册导航 -->
   <nav class="site-nav" id="site-nav" data-nav-theme="dark" aria-label="主导航">
     <div class="site-nav-inner">
       <a class="nav-brand" href="#top">
-        <span class="nav-brand-name px">程润泽</span>
+        <span class="nav-brand-name">程润泽</span>
         <span class="nav-brand-meta">莫纳什大学 · 商业分析 2027 届 · 武汉随时到岗</span>
       </a>
 
@@ -27,14 +27,14 @@
         <a href="#contact">联系</a>
         <button type="button" class="nav-audio" id="audio-toggle" aria-pressed="false" aria-label="切换《三体·智子》背景配乐">
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span class="px" id="audio-label">智子原声</span>
+          <span id="audio-label">智子原声</span>
         </button>
       </div>
     </div>
   </nav>
 
   <!-- ======================================================================
-       首屏 · 深黑影院（01 水滴击穿舰队 → 02 对撞干扰）
+       首屏 · 100% 纯净深空电影画幅 + 独立 40px 播控槽 + 编辑衬线基座
        ====================================================================== -->
   <header class="hero" id="top" data-theme="dark">
     <div class="cinema-frame">
@@ -48,22 +48,27 @@
           <source src="assets/media/clip-02-collider.mp4" type="video/mp4">
         </video>
       </div>
+    </div>
 
-      <div class="cinema-caption">
-        <span id="cinema-caption-text">《三体·智子》全代码程序化渲染画面 · 零 AI 生图 · 抖音 30.5 万播放</span>
-        <div class="reel-tabs" role="group" aria-label="切换全代码电影片段">
-          <button type="button" class="reel-tab px" data-reel-idx="0" aria-pressed="true">01 水滴击穿舰队</button>
-          <button type="button" class="reel-tab px" data-reel-idx="1" aria-pressed="false">02 对撞干扰</button>
-        </div>
-      </div>
-
+    <!-- 独立于银幕之外的 40px 播控槽（零画面文字遮挡） -->
+    <div class="cinema-rail">
       <div class="cinema-progress" aria-hidden="true">
         <div class="cinema-progress-bar" id="cinema-progress-bar"></div>
+      </div>
+      <div class="cinema-rail-inner">
+        <div class="rail-caption">
+          <i class="led-dot" aria-hidden="true"></i>
+          <span id="cinema-caption-text">《三体·智子》全代码程序化渲染画面 · 零 AI 生图 · 抖音 30.5 万播放</span>
+        </div>
+        <div class="reel-tabs" role="group" aria-label="切换全代码电影片段">
+          <button type="button" class="reel-tab" data-reel-idx="0" aria-pressed="true"><span class="din">01</span><span>水滴击穿舰队</span></button>
+          <button type="button" class="reel-tab" data-reel-idx="1" aria-pressed="false"><span class="din">02</span><span>对撞干扰</span></button>
+        </div>
       </div>
     </div>
 
     <div class="hero-plinth">
-      <h1>一人编排多 Agent，<br><span class="px-num">200万+</span> 播放 · X <span class="px-num">140万</span> 曝光。</h1>
+      <h1>一人编排多 Agent，<br><span class="hero-num">200</span><span class="hero-unit">万+</span> 播放<span class="hero-sep">/</span>X <span class="hero-num">140</span><span class="hero-unit">万</span> 曝光。</h1>
       <div class="hero-side">
         <p>三幕递进实证：海外 X（推特）自动化推文（140 万曝光）、全网视频 200 万+ 播放（AI 测评 170 万+ 与 Vibe 知识大赏《三体·智子》30.5 万独立核算），以及小米开源修复与全球评测归因。</p>
         <a class="hero-cta" href="#growth-engine">向下展开第一幕：X 推文与全网视频实证 ↓</a>
@@ -73,124 +78,142 @@
 
   <main>
     <!-- ====================================================================
-         第一幕 · 阳极氧化炭黑机身（三块归属总览 + 两条左右齐平独立轨道）
+         第一幕 · 暗房画册展台（无框标尺三列总览 + 两条左右齐平可交互轨道）
          ==================================================================== -->
     <section class="paper-section act-growth" id="growth-engine" data-theme="dark">
       <div class="wrap">
         <div class="editorial-head editorial-head--stacked reveal">
           <div class="editorial-title-row">
-            <h2>双线独立增长，三块分开核算：<br>X <span class="px-num">140万</span> 曝光 · 全网 <span class="px-num">200万+</span> 播放。</h2>
+            <h2>双线独立增长，三块分开核算：<br>X <span class="hero-num">140</span><span class="hero-unit">万</span> 曝光 · 全网 <span class="hero-num">200</span><span class="hero-unit">万+</span> 播放。</h2>
             <div class="editorial-head-note">
               <span>同口径相加 · 异口径分列 · 零重复计算</span>
-              <span class="px">X 推文曝光独立核算 · 两块视频合计 200万+</span>
+              <span class="note-accent">X 推文曝光独立核算 · 两块视频合计 200 万+</span>
             </div>
           </div>
 
-          <!-- 三块独立归属总览条 -->
+          <!-- 无框通栏建筑标尺三列总览（交点微刻 + 光学十字准星） -->
           <div class="track-overview">
             <div class="to-col to-col--accent">
-              <div class="to-tag px">线 A · 独立曝光口径</div>
-              <strong class="px accent">140万</strong>
+              <div class="to-tag"><i class="led-dot" aria-hidden="true"></i><span>线 A · 独立曝光口径</span></div>
+              <div class="to-figure"><strong class="accent">140</strong><span class="to-unit accent">万</span></div>
               <h4>X（推特）自动化推文线</h4>
               <p>90 天曝光 · 4,200 蓝 V（占 70%+）· 单条实测 25.09 万浏览</p>
             </div>
             <div class="to-col">
-              <div class="to-tag px">线 B-1 · 全网视频播放</div>
-              <strong class="px">170万+</strong>
+              <div class="to-tag"><span>线 B-1 · 全网视频播放</span></div>
+              <div class="to-figure"><strong>170</strong><span class="to-unit">万+</span></div>
               <h4>AI 工具发布窗口实测</h4>
               <p>Gemini 3 破百万（抖音社会榜第 37）· AntiGravity 约 40 万 · Agent 横评 31 万</p>
             </div>
             <div class="to-col">
-              <div class="to-tag px">线 B-2 · 全网视频播放（独立于测评）</div>
-              <strong class="px">30.5万</strong>
+              <div class="to-tag"><span>线 B-2 · 全网视频播放（独立于测评）</span></div>
+              <div class="to-figure"><strong>30.5</strong><span class="to-unit">万</span></div>
               <h4>Vibe 知识大赏《三体·智子》</h4>
-              <p>与左侧测评无重合，合计全网视频 200 万+ 播放 · <a class="inline-link" href="#sophon-film">详见第二幕专章 ↓</a></p>
+              <p>与左侧测评无重合，合计全网视频 200 万+ 播放 · <a class="inline-link" href="#sophon-film">详见第二幕 ↓</a></p>
             </div>
           </div>
         </div>
 
-        <!-- 轨道 A：整行专属 X（推特）自动化推文线（左图右文上下齐平） -->
+        <!-- 轨道 A：整行专属 X（推特）自动化推文线（左凹槽 OLED 示波器 ↔ 右无框建筑栏） -->
         <div class="track-row reveal">
           <div class="chart-folio chart-folio--single">
             <div class="folio-head">
               <h3>线 A · X（推特）自动化推文</h3>
-              <span class="px folio-status"><i class="led-dot" aria-hidden="true"></i>90 天 140 万曝光 · 4,200 蓝 V</span>
+              <span class="folio-status"><i class="led-dot" aria-hidden="true"></i><span id="x-scrubber-readout" class="din-readout">90 天 140 万曝光 · 划过柱面读数</span></span>
             </div>
 
             <div class="folio-chart">
               <div class="folio-chart-meta">
                 <strong>@y10reo · 90 天曝光脉冲（核心 20 天 136.1 万）</strong>
-                <span class="sub-muted">5,900 粉丝 · 蓝 V 占 70%+</span>
+                <span class="sub-muted">5,900 粉丝 · 4,200 蓝 V（占 70%+）</span>
               </div>
-              <svg viewBox="0 0 680 156" width="100%" height="156" role="img" aria-label="X（推特）账号 90 天曝光脉冲柱状图：11 月 8 日 250.9K 爆款与 11 月 25 日单日峰值">
+              <svg id="svg-x-pulse" class="interactive-svg" viewBox="0 0 680 166" width="100%" height="166" role="img" aria-label="X（推特）账号 90 天曝光脉冲柱状图：11 月 8 日 250.9K 爆款与 11 月 25 日单日峰值">
                 <defs>
                   <pattern id="teGridA" width="16" height="16" patternUnits="userSpaceOnUse">
-                    <circle cx="1" cy="1" r="0.7" fill="rgba(255,255,255,0.085)"/>
+                    <circle cx="1" cy="1" r="0.65" fill="rgba(243,239,230,0.08)"/>
                   </pattern>
                 </defs>
-                <rect x="0" y="6" width="680" height="124" fill="url(#teGridA)"/>
-                <line x1="0" y1="22" x2="680" y2="22" stroke="rgba(255,255,255,0.07)" stroke-dasharray="2 4"/>
-                <line x1="0" y1="76" x2="680" y2="76" stroke="rgba(255,255,255,0.07)" stroke-dasharray="2 4"/>
-                <line x1="0" y1="130" x2="680" y2="130" stroke="rgba(243,243,239,0.28)" stroke-width="1"/>
-                <text x="0" y="18" fill="rgba(243,243,239,0.44)" font-size="11">300K+</text>
-                <text x="0" y="72" fill="rgba(243,243,239,0.44)" font-size="11">150K</text>
-                <g fill="rgba(243,243,239,0.20)">
-                  <rect x="70" y="124" width="8" height="6"/><rect x="94" y="122" width="8" height="8"/>
-                  <rect x="142" y="118" width="8" height="12"/><rect x="166" y="114" width="8" height="16"/>
-                  <rect x="190" y="119" width="8" height="11"/><rect x="214" y="102" width="8" height="28"/>
-                  <rect x="238" y="110" width="8" height="20"/><rect x="262" y="116" width="8" height="14"/>
-                  <rect x="286" y="92" width="8" height="38"/><rect x="310" y="116" width="8" height="14"/>
-                  <rect x="334" y="118" width="8" height="12"/><rect x="358" y="114" width="8" height="16"/>
-                  <rect x="410" y="116" width="8" height="14"/><rect x="434" y="112" width="8" height="18"/>
-                  <rect x="458" y="108" width="8" height="22"/><rect x="482" y="96" width="8" height="34"/>
-                  <rect x="506" y="108" width="8" height="22"/><rect x="556" y="106" width="8" height="24"/>
-                  <rect x="580" y="116" width="8" height="14"/><rect x="604" y="122" width="8" height="8"/>
+                <rect x="0" y="8" width="680" height="128" fill="url(#teGridA)"/>
+                <line x1="0" y1="24" x2="680" y2="24" stroke="rgba(243,239,230,0.06)" stroke-dasharray="2 4"/>
+                <line x1="0" y1="80" x2="680" y2="80" stroke="rgba(243,239,230,0.06)" stroke-dasharray="2 4"/>
+                <line x1="0" y1="136" x2="680" y2="136" stroke="rgba(243,239,230,0.22)" stroke-width="1"/>
+                <text x="0" y="20" fill="rgba(243,239,230,0.40)" font-family="DINPrecision, sans-serif" font-size="11">300K+</text>
+                <text x="0" y="76" fill="rgba(243,239,230,0.40)" font-family="DINPrecision, sans-serif" font-size="11">150K</text>
+                <g class="x-bars" fill="rgba(243,239,230,0.19)">
+                  <rect class="x-bar" x="70" y="130" width="7" height="6" data-cx="73.5" data-top="130" data-date="10/17" data-note="自动采编流冷启动阶段"/>
+                  <rect class="x-bar" x="94" y="128" width="7" height="8" data-cx="97.5" data-top="128" data-date="10/19" data-note="文风 Skill 首周跑合"/>
+                  <rect class="x-bar" x="142" y="124" width="7" height="12" data-cx="145.5" data-top="124" data-date="10/22" data-note="蓝 V 互动密度开始抬升"/>
+                  <rect class="x-bar" x="166" y="120" width="7" height="16" data-cx="169.5" data-top="120" data-date="10/24" data-note="双批定时分发节奏建立"/>
+                  <rect class="x-bar" x="190" y="125" width="7" height="11" data-cx="193.5" data-top="125" data-date="10/25" data-note="常规日脉冲 · 稳定控频发帖"/>
+                  <rect class="x-bar" x="214" y="108" width="7" height="28" data-cx="217.5" data-top="108" data-date="10/27" data-note="蓝 V 涨粉进入快速爬坡窗口"/>
+                  <rect class="x-bar" x="238" y="116" width="7" height="20" data-cx="241.5" data-top="116" data-date="10/29" data-note="纯原生内容权重占比提升"/>
+                  <rect class="x-bar" x="262" y="122" width="7" height="14" data-cx="265.5" data-top="122" data-date="10/31" data-note="常规日脉冲 · 6 外链配 14 纯原生"/>
+                  <rect class="x-bar" x="286" y="96" width="7" height="40" data-cx="289.5" data-top="96" data-date="11/02" data-note="工具实测推文进入推荐流"/>
+                  <rect class="x-bar" x="310" y="122" width="7" height="14" data-cx="313.5" data-top="122" data-date="11/04" data-note="常规日脉冲 · 日更 20 条稿库"/>
+                  <rect class="x-bar" x="334" y="124" width="7" height="12" data-cx="337.5" data-top="124" data-date="11/05" data-note="常规日脉冲 · 4 路并发核验"/>
+                  <rect class="x-bar" x="358" y="120" width="7" height="16" data-cx="361.5" data-top="120" data-date="11/07" data-note="爆发前夜 · 账号自然权重高点"/>
+                  <rect class="x-bar x-bar--hot" x="384" y="44" width="8" height="92" fill="#e36428" data-cx="388" data-top="44" data-date="11/08" data-note="25.09 万自然浏览（单条实测爆款 · 点击看原帖）" data-proof-idx="1"/>
+                  <rect class="x-bar" x="410" y="122" width="7" height="14" data-cx="413.5" data-top="122" data-date="11/11" data-note="爆款后长尾互动持续"/>
+                  <rect class="x-bar" x="434" y="118" width="7" height="18" data-cx="437.5" data-top="118" data-date="11/13" data-note="蓝 V 粉丝持续沉淀"/>
+                  <rect class="x-bar" x="458" y="114" width="7" height="22" data-cx="461.5" data-top="114" data-date="11/15" data-note="常规日脉冲 · 核心 20 天区间"/>
+                  <rect class="x-bar" x="482" y="102" width="7" height="34" data-cx="485.5" data-top="102" data-date="11/18" data-note="高频一手动态带来二次波峰"/>
+                  <rect class="x-bar" x="506" y="114" width="7" height="22" data-cx="509.5" data-top="114" data-date="11/21" data-note="常规日脉冲 · 核心 20 天区间"/>
+                  <rect class="x-bar x-bar--peak" x="530" y="16" width="8" height="120" fill="#f3efe6" data-cx="534" data-top="16" data-date="11/25" data-note="300K+ 单日峰值（核心 20 天累计 136.1 万）" data-proof-idx="0"/>
+                  <rect class="x-bar" x="556" y="112" width="7" height="24" data-cx="559.5" data-top="112" data-date="11/28" data-note="峰值后自然流量平稳回落"/>
+                  <rect class="x-bar" x="580" y="122" width="7" height="14" data-cx="583.5" data-top="122" data-date="12/03" data-note="90 天累计达 140 万曝光 / 4,200 蓝 V"/>
+                  <rect class="x-bar" x="604" y="128" width="7" height="8" data-cx="607.5" data-top="128" data-date="12/11" data-note="90 天统计终点 · 24h 活跃粉 4,500"/>
                 </g>
-                <rect x="381" y="40" width="15" height="90" fill="#f26522" opacity="0.20"/>
-                <rect x="384" y="40" width="9" height="90" fill="#f26522"/>
-                <rect x="530" y="14" width="9" height="116" fill="#f3f3ef"/>
-                <text x="346" y="32" fill="#ff8538" font-size="11" font-weight="600">11/08 · 250.9K 爆款</text>
-                <text x="498" y="10" fill="#f3f3ef" font-size="11" font-weight="600">11/25 单日峰值</text>
-                <text x="70" y="149" fill="rgba(243,243,239,0.44)" font-size="11">10月17日</text>
-                <text x="276" y="149" fill="rgba(243,243,239,0.44)" font-size="11">11月02日</text>
-                <text x="515" y="149" fill="rgba(243,243,239,0.44)" font-size="11">11月25日</text>
-                <text x="615" y="149" fill="rgba(243,243,239,0.44)" font-size="11">12月11日</text>
+                <rect x="381" y="44" width="14" height="92" fill="#e36428" opacity="0.16" pointer-events="none"/>
+                <line id="x-crosshair" x1="388" y1="8" x2="388" y2="136" stroke="#f58249" stroke-width="1" stroke-dasharray="2 2" opacity="0.62" pointer-events="none"/>
+                <circle id="x-focus-dot" cx="388" cy="44" r="3.2" fill="#050504" stroke="#f58249" stroke-width="1.8" pointer-events="none"/>
+                <text x="342" y="34" fill="#f58249" font-family="DINPrecision, sans-serif" font-size="11">11/08 · 250.9K</text>
+                <text x="494" y="12" fill="#f3efe6" font-family="DINPrecision, sans-serif" font-size="11">11/25 单日峰值</text>
+                <text x="70" y="156" fill="rgba(243,239,230,0.40)" font-family="DINPrecision, sans-serif" font-size="11">10.17</text>
+                <text x="278" y="156" fill="rgba(243,239,230,0.40)" font-family="DINPrecision, sans-serif" font-size="11">11.02</text>
+                <text x="520" y="156" fill="rgba(243,239,230,0.40)" font-family="DINPrecision, sans-serif" font-size="11">11.25</text>
+                <text x="615" y="156" fill="rgba(243,239,230,0.40)" font-family="DINPrecision, sans-serif" font-size="11">12.11</text>
               </svg>
             </div>
 
             <div class="folio-foot">
-              <span>原始后台与 25.09 万原帖截屏收进验真抽屉供逐张审计</span>
+              <span>划过柱面实时读数 · 原始后台与 25.09 万原帖收进验真抽屉</span>
               <button type="button" class="folio-link-btn" data-open-proof-gallery="0">查看 X 原始后台与原帖（2 张）↗</button>
             </div>
           </div>
 
-          <!-- 右侧统一板块：合并四路并发 + 解耦分发，完整对应左侧 X 推文轨道 -->
+          <!-- 右侧无框建筑规格栏：合并四路并发 + 解耦分发，完整对应左侧 X 推文轨道 -->
           <div class="track-panel">
             <div class="track-panel-head">
-              <span class="note-num px">X 推文线架构 · 采编与分发两段式</span>
+              <span class="note-num">X 推文线架构 · 采编与分发两段式</span>
             </div>
 
             <div class="track-sub-item">
-              <h4>01 · 四路并发子代理 + 50 篇爆款文风蒸馏</h4>
-              <p>每日 11:00 定时产出次日 20 条 X 推文稿库：4 路并发核验 40 余条一手动态，套用 50 篇高互动原稿蒸馏出的个人文风 Skill，抓取一手无水印原图并校验 HTTP 200。</p>
+              <div class="track-sub-idx">01</div>
+              <div class="track-sub-body">
+                <h4>四路并发子代理 + 50 篇爆款文风蒸馏</h4>
+                <p>每日 11:00 定时产出次日 20 条 X 推文稿库：4 路并发核验 40 余条一手动态，套用 50 篇高互动原稿蒸馏出的个人文风 Skill，抓取一手无水印原图并校验 HTTP 200。</p>
+              </div>
             </div>
 
             <div class="track-sub-item">
-              <h4>02 · 生产与分发解耦，控频跑出 140 万曝光</h4>
-              <p>上游产出审校 Markdown 与 12 字段标准 JSON；下游由 Meta Muse 调 Buffer 官方 MCP 分 00:05 与 14:35 双批定时发帖，6 外链穿插 14 纯原生守住推荐权重，单条虚拟机参数实测浏览达 25.09 万。</p>
+              <div class="track-sub-idx">02</div>
+              <div class="track-sub-body">
+                <h4>生产与分发解耦，控频跑出 140 万曝光</h4>
+                <p>上游产出审校 Markdown 与 12 字段标准 JSON；下游由 Meta Muse 调 Buffer 官方 MCP 分 00:05 与 14:35 双批定时发帖，6 外链穿插 14 纯原生守住推荐权重，单条虚拟机参数实测浏览达 25.09 万。</p>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- 贯穿左右 100% 宽度的 CNC 水平分隔线（左右绝对齐平） -->
+        <!-- 贯穿左右 100% 宽度的极细建筑水平标尺 -->
         <div class="track-seam" aria-hidden="true"></div>
 
-        <!-- 轨道 B：整行专属 全网视频线 · AI 工具实测（左图右文上下齐平） -->
+        <!-- 轨道 B：整行专属 全网视频线 · AI 工具实测（左凹槽 OLED 示波器 ↔ 右无框建筑栏） -->
         <div class="track-row reveal">
           <div class="chart-folio chart-folio--single">
             <div class="folio-head">
               <h3>线 B-1 · 全网 AI 测评视频</h3>
-              <span class="px folio-status"><i class="led-dot" aria-hidden="true"></i>单平台 16h 76.2 万播 · 3.47 万赞</span>
+              <span class="folio-status"><i class="led-dot" aria-hidden="true"></i><span id="g-scrubber-readout" class="din-readout">单平台 16h 76.2 万播 · 划过曲线读数</span></span>
             </div>
 
             <div class="folio-chart">
@@ -198,50 +221,54 @@
                 <strong>Gemini 3 Pro 发布当日首测 · 16 小时播放曲线（全网 100 万+）</strong>
                 <span class="sub-accent">登上抖音社会榜第 37</span>
               </div>
-              <svg viewBox="0 0 680 146" width="100%" height="146" role="img" aria-label="Gemini 3 Pro 发布首测 16 小时流量增长曲线：单小时峰值 11.6 万播放">
+              <svg id="svg-gemini-curve" class="interactive-svg" viewBox="0 0 680 156" width="100%" height="156" role="img" aria-label="Gemini 3 Pro 发布首测 16 小时流量增长曲线：单小时峰值 11.6 万播放">
                 <defs>
                   <pattern id="teGridB" width="16" height="16" patternUnits="userSpaceOnUse">
-                    <circle cx="1" cy="1" r="0.7" fill="rgba(255,255,255,0.085)"/>
+                    <circle cx="1" cy="1" r="0.65" fill="rgba(243,239,230,0.08)"/>
                   </pattern>
                   <linearGradient id="darkAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#f26522" stop-opacity="0.30"/>
-                    <stop offset="100%" stop-color="#f26522" stop-opacity="0.0"/>
+                    <stop offset="0%" stop-color="#e36428" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#e36428" stop-opacity="0.0"/>
                   </linearGradient>
                 </defs>
-                <rect x="0" y="4" width="680" height="118" fill="url(#teGridB)"/>
-                <line x1="0" y1="22" x2="680" y2="22" stroke="rgba(255,255,255,0.07)" stroke-dasharray="2 4"/>
-                <line x1="0" y1="72" x2="680" y2="72" stroke="rgba(255,255,255,0.07)" stroke-dasharray="2 4"/>
-                <line x1="0" y1="122" x2="680" y2="122" stroke="rgba(243,243,239,0.28)" stroke-width="1"/>
-                <text x="0" y="18" fill="rgba(243,243,239,0.44)" font-size="11">11.6万/h</text>
-                <text x="0" y="68" fill="rgba(243,243,239,0.44)" font-size="11">5.8万/h</text>
-                <path d="M 45 122 C 110 122, 160 116, 205 98 C 250 82, 275 90, 325 66 C 365 46, 395 64, 440 50 C 480 38, 510 58, 555 26 C 580 12, 598 14, 616 88 L 650 116 L 650 122 Z" fill="url(#darkAreaGrad)"/>
-                <path d="M 45 122 C 110 122, 160 116, 205 98 C 250 82, 275 90, 325 66 C 365 46, 395 64, 440 50 C 480 38, 510 58, 555 26 C 580 12, 598 14, 616 88 L 650 116" fill="none" stroke="#f26522" stroke-width="6.5" opacity="0.22"/>
-                <path d="M 45 122 C 110 122, 160 116, 205 98 C 250 82, 275 90, 325 66 C 365 46, 395 64, 440 50 C 480 38, 510 58, 555 26 C 580 12, 598 14, 616 88 L 650 116" fill="none" stroke="#ff8538" stroke-width="2.2"/>
-                <circle cx="580" cy="18" r="8" fill="none" stroke="#f26522" stroke-width="1" opacity="0.45"/>
-                <circle cx="580" cy="18" r="3.6" fill="#050506" stroke="#ff8538" stroke-width="2.2"/>
-                <text x="444" y="15" fill="#f3f3ef" font-size="11" font-weight="600">单小时峰值 11.6 万播</text>
-                <text x="45" y="140" fill="rgba(243,243,239,0.44)" font-size="11">03:00</text>
-                <text x="318" y="140" fill="rgba(243,243,239,0.44)" font-size="11">11:00</text>
-                <text x="605" y="140" fill="rgba(243,243,239,0.44)" font-size="11">20:00</text>
+                <rect x="0" y="6" width="680" height="122" fill="url(#teGridB)"/>
+                <line x1="0" y1="24" x2="680" y2="24" stroke="rgba(243,239,230,0.06)" stroke-dasharray="2 4"/>
+                <line x1="0" y1="76" x2="680" y2="76" stroke="rgba(243,239,230,0.06)" stroke-dasharray="2 4"/>
+                <line x1="0" y1="128" x2="680" y2="128" stroke="rgba(243,239,230,0.22)" stroke-width="1"/>
+                <text x="0" y="20" fill="rgba(243,239,230,0.40)" font-family="DINPrecision, sans-serif" font-size="11">11.6万/h</text>
+                <text x="0" y="72" fill="rgba(243,239,230,0.40)" font-family="DINPrecision, sans-serif" font-size="11">5.8万/h</text>
+                <path d="M 45 128 C 110 128, 160 122, 205 104 C 250 88, 275 96, 325 72 C 365 52, 395 70, 440 56 C 480 44, 510 64, 555 32 C 580 18, 598 20, 616 94 L 650 122 L 650 128 Z" fill="url(#darkAreaGrad)"/>
+                <path d="M 45 128 C 110 128, 160 122, 205 104 C 250 88, 275 96, 325 72 C 365 52, 395 70, 440 56 C 480 44, 510 64, 555 32 C 580 18, 598 20, 616 94 L 650 122" fill="none" stroke="#e36428" stroke-width="6" opacity="0.18"/>
+                <path id="g-curve-path" d="M 45 128 C 110 128, 160 122, 205 104 C 250 88, 275 96, 325 72 C 365 52, 395 70, 440 56 C 480 44, 510 64, 555 32 C 580 18, 598 20, 616 94 L 650 122" fill="none" stroke="#f58249" stroke-width="2"/>
+                <line id="g-crosshair" x1="580" y1="8" x2="580" y2="128" stroke="#f58249" stroke-width="1" stroke-dasharray="2 2" opacity="0.62" pointer-events="none"/>
+                <circle id="g-focus-halo" cx="580" cy="24" r="8" fill="none" stroke="#e36428" stroke-width="1" opacity="0.45" pointer-events="none"/>
+                <circle id="g-focus-dot" cx="580" cy="24" r="3.4" fill="#050504" stroke="#f58249" stroke-width="2" pointer-events="none"/>
+                <text x="444" y="18" fill="#f3efe6" font-family="DINPrecision, sans-serif" font-size="11">单小时峰值 11.6 万播</text>
+                <text x="45" y="148" fill="rgba(243,239,230,0.40)" font-family="DINPrecision, sans-serif" font-size="11">03:00</text>
+                <text x="318" y="148" fill="rgba(243,239,230,0.40)" font-family="DINPrecision, sans-serif" font-size="11">11:00</text>
+                <text x="605" y="148" fill="rgba(243,239,230,0.40)" font-family="DINPrecision, sans-serif" font-size="11">20:00</text>
               </svg>
             </div>
 
             <div class="folio-foot">
-              <span>抖音官方后台 16 小时播放趋势原图保留完整时间戳</span>
+              <span>划过曲线追踪时段节点 · 抖音官方 16h 趋势原图保留完整时间戳</span>
               <button type="button" class="folio-link-btn" data-open-proof-gallery="2">查看抖音 16h 原始曲线（1 张）↗</button>
             </div>
           </div>
 
-          <!-- 右侧统一板块：独立视频实测打法 + 全部 3 张原始证据总入口 -->
+          <!-- 右侧无框建筑规格栏 + 全部 3 张原始证据总入口 -->
           <div class="track-panel track-panel--with-cta">
             <div>
               <div class="track-panel-head">
-                <span class="note-num px">AI 测评视频线 · 发布窗口抢跑</span>
+                <span class="note-num">AI 测评视频线 · 发布窗口抢跑</span>
               </div>
 
               <div class="track-sub-item">
-                <h4>紧盯新品发布首日窗口，全网累计 170 万+ 播放</h4>
-                <p>独立运营国内全网视频实测，围绕大厂新模型与新工具上线首周承接自然搜索流量：Gemini 3 发布当日首测全网破百万并登上抖音社会榜第 37、AntiGravity 实战教学全网约 40 万、抖音 Personal Agent 深度横评获 31 万播放。</p>
+                <div class="track-sub-idx">01</div>
+                <div class="track-sub-body">
+                  <h4>紧盯新品发布首日窗口，全网累计 170 万+ 播放</h4>
+                  <p>独立运营国内全网视频实测，围绕大厂新模型与新工具上线首周承接自然搜索流量：Gemini 3 发布当日首测全网破百万并登上抖音社会榜第 37、AntiGravity 实战教学全网约 40 万、抖音 Personal Agent 深度横评获 31 万播放。</p>
+                </div>
               </div>
             </div>
 
@@ -250,15 +277,15 @@
                 <i class="led-dot" aria-hidden="true"></i>
                 <span>查看 X（推特）与抖音原始后台截图（3 张）</span>
               </span>
-              <span class="px btn-key-arrow">↗</span>
+              <span class="din btn-key-arrow">↗</span>
             </button>
           </div>
         </div>
 
-        <!-- 紧接轨道 B：3 列 AI 测评代表作索引 -->
+        <!-- 紧接轨道 B：无框标尺 3 列 AI 测评代表作索引 -->
         <div class="review-index reveal">
           <div class="review-index-head">
-            <span class="px">线 B-1 代表作 · 全网 AI 测评实测索引（主阵地：抖音回溯推演）</span>
+            <span>线 B-1 代表作 · 全网 AI 测评实测索引（主阵地：抖音回溯推演）</span>
             <div class="review-index-links">
               <a class="inline-link" href="https://x.com/y10reo" target="_blank" rel="noopener noreferrer">访问 X（推特）主页 @y10reo ↗</a>
               <a class="inline-link" href="https://v.douyin.com/rq47c5l5yJ8/" target="_blank" rel="noopener noreferrer">访问抖音主页「回溯推演」↗</a>
@@ -267,19 +294,19 @@
 
           <div class="review-cols">
             <article class="review-col">
-              <strong class="px">100万+</strong>
+              <div class="review-fig"><strong>100</strong><span>万+</span></div>
               <h4>Gemini 3 Pro 发布当日首测（全网）</h4>
               <p>发布当日抢先实测，登上抖音社会榜第 37；单平台 16 小时跑出 76.2 万播、3.47 万赞，全网累计破百万。</p>
             </article>
 
             <article class="review-col">
-              <strong class="px">40万</strong>
+              <div class="review-fig"><strong>40</strong><span>万</span></div>
               <h4>AntiGravity 上手实战教学（全网）</h4>
               <p>围绕真实开发工作流拆解高频痛点，承接新工具上线首周自然搜索流，全网累计自然播放约 40 万。</p>
             </article>
 
             <article class="review-col">
-              <strong class="px accent">31万</strong>
+              <div class="review-fig"><strong class="accent">31</strong><span class="accent">万</span></div>
               <h4>Personal Agent 深度横评排名（抖音）</h4>
               <p>按任务稳定性、权限边界与日常高频场景横评多款个人智能体，单条在抖音获 31 万自然播放、约 6,700 赞。</p>
               <a class="inline-link review-col-link" href="https://v.douyin.com/x8UePmnxAug/" target="_blank" rel="noopener noreferrer">观看 31 万播横评原片 ↗</a>
@@ -290,7 +317,7 @@
     </section>
 
     <!-- ====================================================================
-         第二幕 · 深黑暗房（《三体·智子》全代码制片与 V6 → V7 留存跃迁）
+         第二幕 · 深黑暗房画册（《三体·智子》全代码制片与 V6 → V7 留存跃迁）
          ==================================================================== -->
     <section class="dark-section act-sophon" id="sophon-film" data-theme="dark">
       <div class="wrap">
@@ -309,7 +336,6 @@
             <span>《三体·智子》全代码三维渲染剧照 · 水滴迫近两千艘人类战舰方阵（Three.js + Remotion）</span>
             <button
               type="button"
-              class="px"
               data-lightbox-src="assets/media/still-warships.webp"
               data-lightbox-title="《三体·智子》全代码三维渲染静帧 · 水滴迫近两千艘人类战舰方阵"
               data-lightbox-sub="Three.js + Remotion 全程序化代码渲染 · 零 AI 生图 · 1600w 无损剧照"
@@ -319,7 +345,7 @@
 
         <div class="dark-head reveal">
           <div>
-            <h2>零 AI 生图，8 天代码拍出<br><span class="px-num">30.5万</span> 播科普短片。</h2>
+            <h2>零 AI 生图，8 天代码拍出<br><span class="hero-num">30.5</span><span class="hero-unit">万</span> 播科普短片。</h2>
           </div>
 
           <div class="dark-head-aside">
@@ -328,7 +354,7 @@
           </div>
         </div>
 
-        <!-- V6 → V7 巨幅点阵留存跃迁遥测托盘 -->
+        <!-- V6 → V7 无框标尺四列留存跃迁对照 -->
         <div class="retention-stage reveal">
           <div class="retention-bar">
             <div class="retention-title">
@@ -350,19 +376,19 @@
         <div class="sophon-lower reveal">
           <div class="dark-notes">
             <div class="dark-note-item">
-              <div class="dark-note-num px">01 / 工程治片</div>
+              <div class="dark-note-num"><span class="din">01</span> · 工程治片</div>
               <h4>规划与执行分离：34 次提交、16 份交接文档、64 条视觉规范</h4>
               <p>用显式契约文档约束多轮 Agent 协作，将运镜节拍、字幕字阶、粒子物理与暗场对比度固化为可执行规范，确保长周期迭代不跑偏。</p>
             </div>
 
             <div class="dark-note-item">
-              <div class="dark-note-num px">02 / 音画门禁</div>
+              <div class="dark-note-num"><span class="din">02</span> · 音画门禁</div>
               <h4>20–32 ms 级音画量化校验门禁</h4>
               <p>编写自动校验脚本扫描全片关键击打点、转场帧与字幕入场时差，把视听同步误差收敛在 1 帧以内，让代码渲染具备院线级卡点节奏。</p>
             </div>
 
             <div class="dark-note-item">
-              <div class="dark-note-num px">03 / 增量改版</div>
+              <div class="dark-note-num"><span class="din">03</span> · 增量改版</div>
               <h4>重写 resub.py 增量替换字幕，分钟级重制终版</h4>
               <p>复盘 V6 后台流失数据后，拒绝从零重跑整片渲染；通过重写增量字幕替换脚本复用底层三维帧，几分钟内完成终版重剪与二次发布。</p>
             </div>
@@ -381,7 +407,7 @@
             </button>
             <figcaption class="cover-frame-meta">
               <strong>重做封面 · 眼睛直视地球</strong>
-              <span class="px">邮票尺度高识别 · 点击放大 ↗</span>
+              <span>邮票尺度高识别 · 点击放大 ↗</span>
             </figcaption>
           </figure>
         </div>
@@ -389,7 +415,7 @@
     </section>
 
     <!-- ====================================================================
-         第三幕 · 阳极氧化炭黑机身（小米 Miloco PR #649 + Gemma 4 定量评测）
+         第三幕 · 暗房工程档案（小米 Miloco PR #649 + Gemma 4 定量评测）
          ==================================================================== -->
     <section class="paper-section act-eng" id="engineering" data-theme="dark">
       <div class="wrap">
@@ -407,16 +433,16 @@
         <div class="eng-ledger reveal">
           <!-- 左栏：小米 Miloco PR #649 -->
           <article class="eng-col eng-col-left">
-            <div class="eng-kicker px">OPEN SOURCE PR · XIAOMI MILOCO</div>
+            <div class="eng-kicker din">OPEN SOURCE PR · XIAOMI MILOCO</div>
             <h3>小米 Miloco 开源定时任务修复（PR #649）</h3>
 
             <div class="eng-stats">
               <div class="eng-stat">
-                <strong class="px accent">5/5</strong>
+                <strong class="accent">5/5</strong>
                 <span>通过仓库全部 5 组官方 CI 验证</span>
               </div>
               <div class="eng-stat">
-                <strong class="px">+9</strong>
+                <strong>+9</strong>
                 <span>新增关闭场景回归单测全通过</span>
               </div>
             </div>
@@ -428,7 +454,7 @@
             <div class="diff-plate">
               <div class="diff-plate-head">
                 <strong><i class="led-dot" aria-hidden="true"></i>核心补丁逻辑摘要</strong>
-                <span class="px">3 FILES · +202 / -9 · 9 UNIT TESTS</span>
+                <span class="din">3 FILES · +202 / -9 · 9 UNIT TESTS</span>
               </div>
               <pre class="diff-code"><span class="d-add"><span class="d-sign">+</span> def is_scheduler_auto_manage_enabled(cfg) -&gt; bool:</span>
 <span class="d-cmt"><span class="d-sign">+</span>     # 环境变量优先于 config.json，与 OpenClaw 保持一致</span>
@@ -445,16 +471,16 @@
 
           <!-- 右栏：Google DeepMind Gemma 4 编程 Agent 全球赛 -->
           <article class="eng-col eng-col-right">
-            <div class="eng-kicker px">GOOGLE DEEPMIND · AGENT 搭建</div>
+            <div class="eng-kicker din">GOOGLE DEEPMIND · AGENT 搭建</div>
             <h3>Google DeepMind · Gemma 4 编程全球赛</h3>
 
             <div class="eng-stats">
               <div class="eng-stat">
-                <strong class="px">2531<span class="px-sub">/6456</span></strong>
+                <strong>2531<span class="stat-sub">/6456</span></strong>
                 <span>全球赛最终排名（7 轮评测 · 12 次提交）</span>
               </div>
               <div class="eng-stat">
-                <strong class="px accent">-88%</strong>
+                <strong class="accent">-88%</strong>
                 <span>参数格式报错 52 → 6（169 次日志归因）</span>
               </div>
             </div>
@@ -474,18 +500,18 @@
               <tbody>
                 <tr>
                   <td>单 Agent 基线</td>
-                  <td>13 / 33</td>
-                  <td>8</td>
+                  <td class="din">13 / 33</td>
+                  <td class="din">8</td>
                 </tr>
                 <tr>
                   <td>并行多 Agent</td>
-                  <td>11 / 33</td>
-                  <td>10</td>
+                  <td class="din">11 / 33</td>
+                  <td class="din">10</td>
                 </tr>
                 <tr class="row-best">
                   <td>双层中继架构</td>
-                  <td>13 / 33</td>
-                  <td>8 → 5</td>
+                  <td class="din">13 / 33</td>
+                  <td class="din">8 → 5</td>
                 </tr>
               </tbody>
             </table>
@@ -500,15 +526,15 @@
   </main>
 
   <!-- ======================================================================
-       终章联络底栏 · 深炭黑收束与下凹式接线板
+       终章联络底栏 · 暗房画册收束 + 无框标尺联络行
        ====================================================================== -->
   <footer class="site-footer" id="contact" data-theme="dark">
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-id">
           <div class="footer-brand">
-            <span class="px">程润泽</span>
-            <span class="en">Runze Cheng</span>
+            <span class="brand-serif">程润泽</span>
+            <span class="en din">Runze Cheng</span>
           </div>
           <p class="footer-edu">莫纳什大学 Monash University｜QS 2027 世界第 31｜商业分析本科｜2027 届</p>
           <p class="footer-att">现居武汉｜随时到岗｜每周线下全勤 5 天，可连续稳定实习 6 个月+（无课业冲突）</p>
@@ -523,22 +549,22 @@
         <div class="contact-ledger" aria-label="一键复制联系方式">
           <button type="button" class="contact-row" data-copy="13294139541" data-copy-label="手机号">
             <span class="contact-key">电话</span>
-            <span class="contact-val">132 9413 9541</span>
+            <span class="contact-val din">132 9413 9541</span>
             <span class="contact-act">点击复制</span>
           </button>
           <button type="button" class="contact-row" data-copy="y10reocrz" data-copy-label="微信号">
             <span class="contact-key">微信</span>
-            <span class="contact-val">y10reocrz</span>
+            <span class="contact-val din">y10reocrz</span>
             <span class="contact-act">点击复制</span>
           </button>
           <button type="button" class="contact-row" data-copy="y10reo4563456@gmail.com" data-copy-label="邮箱">
             <span class="contact-key">邮箱</span>
-            <span class="contact-val">y10reo4563456@gmail.com</span>
+            <span class="contact-val din">y10reo4563456@gmail.com</span>
             <span class="contact-act">点击复制</span>
           </button>
           <a class="contact-row" href="https://github.com/y10reo" target="_blank" rel="noopener noreferrer">
             <span class="contact-key">GitHub</span>
-            <span class="contact-val">github.com/y10reo</span>
+            <span class="contact-val din">github.com/y10reo</span>
             <span class="contact-act">前往主页 ↗</span>
           </a>
         </div>
@@ -546,7 +572,7 @@
 
       <div class="colophon">
         <span>程润泽个人作品集 · 全站静态托管，零外部 CDN 依赖</span>
-        <span>全部数据与截图均取自真实后台与公开仓库 · 点击数据展台可逐张核验原图</span>
+        <span>全部数据与截图均取自真实后台与公开仓库 · 划过数据示波器或点击展台可逐张核验原图</span>
       </div>
     </div>
   </footer>
@@ -562,9 +588,9 @@
       <div class="drawer-tabs" id="drawer-tabs" role="tablist" aria-label="切换原始后台截图"></div>
 
       <div class="drawer-actions">
-        <button type="button" class="drawer-nav-btn px" id="drawer-prev" aria-label="上一张">←</button>
-        <button type="button" class="drawer-nav-btn px" id="drawer-next" aria-label="下一张">→</button>
-        <button type="button" class="drawer-close-btn px" id="drawer-close">关闭 ESC</button>
+        <button type="button" class="drawer-nav-btn din" id="drawer-prev" aria-label="上一张">←</button>
+        <button type="button" class="drawer-nav-btn din" id="drawer-next" aria-label="下一张">→</button>
+        <button type="button" class="drawer-close-btn" id="drawer-close">关闭 ESC</button>
       </div>
     </div>
 
@@ -583,7 +609,7 @@
 
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
-  <script src="js/data.js?v=20261214b"></script>
-  <script src="js/app.js?v=20261214b"></script>
+  <script src="js/data.js?v=20261214c"></script>
+  <script src="js/app.js?v=20261214c"></script>
 </body>
 </html>
