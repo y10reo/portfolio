@@ -1,172 +1,180 @@
-window.PORTFOLIO_DATA = {
-  reels: [
+window.MONITOR_DATA = {
+  tapes: [
     {
-      id: 'sophon',
-      num: '01',
-      timecode: '01:05 - 01:11',
-      label: '智子抵近',
-      caption: '两颗智子穿越深空抵近地球，全程用代码逐帧渲染。',
-      video: 'assets/media/clip-01-sophon.mp4',
-      poster: 'assets/media/poster-01-sophon.webp'
+      id: "ch-02",
+      code: "CH 02",
+      title: "海外 X 自动增长",
+      subtitle: "20 天运营期跑出 140 万曝光，4,200 位蓝V粉丝",
+      meta: "海外 X（推特）· @y10reo · 每日自动产出 20 条",
+      cover: "assets/tapes/tape-02-x.webp",
+      slot: "left"
     },
     {
-      id: 'collider',
-      num: '02',
-      timecode: '01:16 - 01:27',
-      label: '粒子对撞截断',
-      caption: '闯入高能对撞机现场，打乱人类基础物理实验结果。',
-      video: 'assets/media/clip-02-collider.mp4',
-      poster: 'assets/media/poster-02-collider.webp'
+      id: "ch-01",
+      code: "CH 01",
+      title: "《三体·智子》全代码三维科普短片",
+      subtitle: "零 AI 生图，8 天代码渲染，30.5 万抖音播放与 13.2 倍完播跃升",
+      meta: "全代码三维 · 2.39:1 宽银幕 · 02:46",
+      cover: "assets/tapes/tape-01-sophon.webp",
+      slot: "center"
     },
     {
-      id: 'techtree',
-      num: '03',
-      timecode: '01:34 - 01:46',
-      label: '科技树锁死',
-      caption: '基础物理理论分支逐一灰化停滞，人类科技被卡死在原地。',
-      video: 'assets/media/clip-03-techtree.mp4',
-      poster: 'assets/media/poster-03-techtree.webp'
-    },
-    {
-      id: 'doomsday',
-      num: '04',
-      timecode: '02:31 - 02:44',
-      label: '末日两千战舰',
-      caption: '终版收在两千艘战舰迎击水滴的高潮段落，拉住整片完播率。',
-      video: 'assets/media/clip-04-doomsday.mp4',
-      poster: 'assets/media/poster-04-doomsday.webp'
+      id: "ch-03",
+      code: "CH 03",
+      title: "国内 AI 新品首日实测",
+      subtitle: "三支新品发布当日实测，全网累计 170 万以上播放",
+      meta: "Gemini 3 Pro · AntiGravity · Personal Agent",
+      cover: "assets/tapes/tape-03-reviews.webp",
+      slot: "right"
     }
   ],
 
-  proofGallery: [
+  sophonClips: [
     {
-      id: 'x-analytics',
-      tab: '海外 X 后台',
-      title: '海外 X（推特）账号 @y10reo · 运营期后台截图',
-      sub: '20 天运营期累计 140 万曝光 · 5,900 粉丝中有 4,200 名蓝 V（占 70% 以上）· 24 小时活跃粉 4,500',
-      src: 'assets/proofs/x-analytics-140w.webp',
-      alt: '海外 X（推特）账号 @y10reo 运营期后台截图：140 万曝光、4,200 蓝 V 粉丝'
+      index: "01",
+      tc: "01:05 - 01:11",
+      title: "智子抵近",
+      caption: "两枚高维质子穿过星海抵近太阳系，全部星场与光学拖尾由代码实时渲染。",
+      src: "assets/media/clip-01-sophon.mp4",
+      poster: "assets/media/poster-01-sophon.webp"
     },
     {
-      id: 'x-post',
-      tab: '25 万爆款原帖',
-      title: '单条工具实测原帖 · 25.09 万浏览',
-      sub: '实测 Meta Muse 虚拟机硬件配置并与同档云主机比价 · 25.09 万浏览 · 551 收藏 / 202 评论',
-      src: 'assets/proofs/x-post-250k.webp',
-      alt: 'X 平台单条虚拟机参数实测原帖截图：25.09 万浏览'
+      index: "02",
+      tc: "01:16 - 01:27",
+      title: "粒子对撞截断",
+      caption: "撞击瞬间直接切入高能粒子轨迹散射，把核心物理设定压缩在 11 秒内讲清。",
+      src: "assets/media/clip-02-collider.mp4",
+      poster: "assets/media/poster-02-collider.webp"
     },
     {
-      id: 'gemini-16h',
-      tab: '抖音 16 小时曲线',
-      title: 'Gemini 3 Pro 发布当日首测 · 抖音 16 小时后台',
-      sub: '登上抖音社会榜第 37 位 · 单平台 16 小时 76.2 万播放、3.47 万赞，单小时最高 11.6 万，全网破百万',
-      src: 'assets/proofs/gemini3-16h-76w.webp',
-      alt: 'Gemini 3 Pro 首测视频上线 16 小时抖音后台曲线截图：76.2 万播放'
+      index: "03",
+      tc: "01:34 - 01:46",
+      title: "科技树锁死",
+      caption: "人类基础物理分支被两道冷蓝光束横向截断，用画面代替大段旁白解释。",
+      src: "assets/media/clip-03-techtree.mp4",
+      poster: "assets/media/poster-03-techtree.webp"
+    },
+    {
+      index: "04",
+      tc: "02:31 - 02:44",
+      title: "末日两千战舰",
+      caption: "两千艘恒星级战舰列阵收尾，单枚镜面水滴在镜头纵深中显露尺度反差。",
+      src: "assets/media/clip-04-doomsday.mp4",
+      poster: "assets/media/poster-04-doomsday.webp"
     }
   ],
 
-  sophonCutMetrics: [
-    {
-      id: 'bounce',
-      label: '2 秒跳出率',
-      v6Num: 53.2,
-      v7Num: 23.8,
-      unit: '%',
-      decimals: 1,
-      accent: true,
-      v6Note: '超过一半人开场就划走',
-      v7Note: '直降 29.4 个百分点',
-      v6Sub: '初版基准',
-      v7Sub: '初版 53.2%'
+  cutCompare: {
+    v6: {
+      label: "V6 初版",
+      duration: 215,
+      publishTime: "12:00 发布",
+      views: "约 8,000 播放",
+      bounce2s: 53.2,
+      avgStay: 8,
+      complete5s: 28.0,
+      completeAll: 1.5,
+      note: "前 49 秒铺垫过长，开头慢镜头缺少冲突，过半观众在 2 秒内划走，整体完播压在 1.5%。"
     },
-    {
-      id: 'avg',
-      label: '人均播放时长',
-      v6Num: 8,
-      v7Num: 35,
-      unit: ' 秒',
-      decimals: 0,
-      accent: false,
-      v6Note: '大多停在开头慢镜头',
-      v7Note: '提高到 4.4 倍',
-      v6Sub: '初版基准',
-      v7Sub: '初版 8 秒'
-    },
-    {
-      id: 'ret5',
-      label: '5 秒完播率',
-      v6Num: 28.0,
-      v7Num: 58.08,
-      unit: '%',
-      decimals: 2,
-      accent: false,
-      v6Note: '画面偏暗、开场太慢',
-      v7Note: '翻了一倍多',
-      v6Sub: '初版基准',
-      v7Sub: '初版 28.0%'
-    },
-    {
-      id: 'complete',
-      label: '整体完播率',
-      v6Num: 1.5,
-      v7Num: 19.8,
-      unit: '%',
-      decimals: 1,
-      accent: true,
-      v6Note: '215 秒结尾拖得太长',
-      v7Note: '提高到 13.2 倍',
-      v6Sub: '初版基准',
-      v7Sub: '初版 1.5%'
+    v7: {
+      label: "V7 终版",
+      duration: 166,
+      publishTime: "17:00 发布",
+      views: "30.5 万播放 · 1.3 万赞",
+      bounce2s: 23.8,
+      avgStay: 35,
+      complete5s: 58.08,
+      completeAll: 19.8,
+      note: "删掉 49 秒前戏直接丢出核心冲突，重做眼眸凝视地球封面并改在 17 点发布，完播率升至 13.2 倍。"
     }
-  ],
-
-  sophonMeta: {
-    v6Header: '初版 · 215 秒 · 上线 12 小时约 8,000 播放',
-    v7Header: '终版 · 166 秒 · 抖音 30.5 万播放 / 1.3 万赞',
-    v6Attr: '初版问题很直接：前 22 秒只有缓慢推进的桌面镜头，没有字幕也没有冲突，观众刷到就划走了；加上整体画面偏暗、结尾太长，完播率被压在 1.5%。',
-    v7Attr: '改版只动最致命的三处：砍掉开头 30 秒慢铺垫，第 1 秒直接切进对撞机异常画面和轰鸣声；提亮暗部、拉高开场音量；收在两千战舰覆灭的高潮。终版发布时间从 12:00 调到 17:00，前 2 秒跳出率腰斩主要来自开场改剪。'
   },
 
   xPipelineSteps: [
     {
-      num: '01',
-      time: '每日 11:00',
-      title: '抓 40+ 一手动态',
-      short: '跳过二手搬运，只留官方发布和一手实测消息。',
-      detailTitle: '多路同时抓一手信源，先筛掉水帖',
-      detailBody: '每天固定时间从海外 AI 官方发布、开源动态和一线实测里筛出 40 多条新消息，去掉重复转发和标题党，挑出 20 个最值得发的话题。',
-      sampleLabel: '为什么这样做',
-      sampleText: '海外科技圈只认首发和干货，消息晚半天或者全是二手搬运，蓝 V 根本不会互动。'
+      num: "01",
+      time: "每日 11:00",
+      shortTitle: "抓 40+ 一手动态",
+      detailTitle: "多路抓取海外一手信源，先筛掉二手水帖",
+      detailBody: "每天固定从海外 AI 官方发布、开源动态和一线实测里拉取 40 多条新动态，剔除重复转发和标题党，只留 20 个最值得写的话题。",
+      whyLabel: "核心原因",
+      whyBody: "海外科技圈只认首发和干货，消息晚半天或全是二手搬运，蓝V基本不会互动。"
     },
     {
-      num: '02',
-      time: '按个人文风',
-      title: '自动写 20 条草稿',
-      short: '按 50 篇高赞原稿整理出的模板改写，像真人说话。',
-      detailTitle: '把高赞历史帖做成模板，去掉机器腔',
-      detailBody: '我把之前互动最好的 50 篇原稿拆出句式和节奏，教给 AI 按我的口吻写次日 20 条草稿。读起来像真人随手记下的判断，没有常见 AI 套话。',
-      sampleLabel: '实际效果',
-      sampleText: '内容既能每天稳定产 20 条，又保住了个人辨识度，最终攒下 4,200 名付费蓝 V 粉丝。'
+      num: "02",
+      time: "个人模板",
+      shortTitle: "自动写 20 条草稿",
+      detailTitle: "按 50 篇历史高赞拆出写作模板，保住真人口感",
+      detailBody: "把之前互动最好的 50 篇原稿整理成句式与节奏模板，让 AI 按我的口吻写出次日 20 条草稿，读起来像真人随手记下的实测判断。",
+      whyLabel: "跑出效果",
+      whyBody: "既稳定保持每天 20 条日更，又保住个人辨识度，最终攒下 4,200 名付费蓝V粉丝。"
     },
     {
-      num: '03',
-      time: '自动配图',
-      title: '抓原图并查链接',
-      short: '配官方无水印原图，发之前自动检查图片打不打得开。',
-      detailTitle: '拒绝糊图和裂图，把点击率守住',
-      detailBody: '每条稿子自动找对应的官方高清图或实测截图，并逐张验证图片链接能正常打开，避免出现空白占位图或带别人水印的图。',
-      sampleLabel: '避坑细节',
-      sampleText: '信息流里大家先看图再看字，一张糊图就会把整条推文的点击率拖垮。'
+      num: "03",
+      time: "自动验图",
+      shortTitle: "抓官方原图并查链",
+      detailTitle: "只配无水印高清原图，发前逐张验证链接可用",
+      detailBody: "每条推文自动抓取对应官方高清图或实测截屏，发出前先自动检查图片能否正常打开，杜绝裂图、空白占位和第三方水印。",
+      whyLabel: "避坑细节",
+      whyBody: "信息流里大家先看图再看字，一张糊图或裂图就能把整条推文的点击率拖垮。"
     },
     {
-      num: '04',
-      time: '错峰发帖',
-      title: '早晚两批定时发',
-      short: '00:05 与 14:35 分批发布，6 条外链配 14 条纯图文。',
-      detailTitle: '卡住海外活跃时段，同时防平台限流',
-      detailBody: '写稿和发布拆开跑，按 00:05 和 14:35 两批定时发完。每天 20 条里严格控制最多 6 条带外链、14 条纯原生图文，防止发太多链接被平台降权。',
-      sampleLabel: '跑出的结果',
-      sampleText: '20 天运营期累计 140 万曝光，单条虚拟机配置对比实测冲到 25.09 万浏览。'
+      num: "04",
+      time: "错峰定时",
+      shortTitle: "早晚两批定时发出",
+      detailTitle: "00:05 与 14:35 两批错峰发，控制外链占比防降权",
+      detailBody: "写稿与发布拆开运行，卡住海外活跃时段分两批发出。每天 20 条严格限制最多 6 条带外链、14 条纯原生图文，避开平台限流规则。",
+      whyLabel: "最终结果",
+      whyBody: "20 天运营期累计 140 万曝光，单条 Meta Muse 硬件实测冲到 25.09 万浏览。"
     }
-  ]
+  ],
+
+  xDailyBars: [
+    { cx: 68, h: 12, date: "10/17", note: "刚开始跑自动发帖流程" },
+    { cx: 112, h: 16, date: "10/19", note: "第一周校准写作模板" },
+    { cx: 156, h: 22, date: "10/22", note: "蓝V评论与转发开始变多" },
+    { cx: 200, h: 28, date: "10/24", note: "固定为早晚两批定时发布" },
+    { cx: 244, h: 20, date: "10/25", note: "按日稳定产出 20 条" },
+    { cx: 288, h: 48, date: "10/27", note: "蓝V涨粉速度明显加快" },
+    { cx: 332, h: 34, date: "10/29", note: "压低外链比例，提高纯图文占比" },
+    { cx: 376, h: 26, date: "10/31", note: "稳定在 6 条外链配 14 条纯图文" },
+    { cx: 420, h: 68, date: "11/02", note: "工具实测帖进入首页推荐" },
+    { cx: 464, h: 26, date: "11/04", note: "保持每天 20 条稳定日更" },
+    { cx: 508, h: 22, date: "11/05", note: "多路核对海外 AI 一手动态" },
+    { cx: 552, h: 30, date: "11/07", note: "日常基础曝光抬上高位" },
+    { cx: 596, h: 146, date: "11/08", note: "单条实测 25.09 万浏览（点击看原帖）", peak: true, proofKey: "xPost250k" },
+    { cx: 640, h: 26, date: "11/11", note: "爆款带动连续多天长尾转发" },
+    { cx: 684, h: 32, date: "11/13", note: "蓝V粉丝持续净增" },
+    { cx: 728, h: 42, date: "11/15", note: "账号进入高活跃期" },
+    { cx: 772, h: 62, date: "11/18", note: "连续首发一手消息拉起一波流量" },
+    { cx: 816, h: 40, date: "11/21", note: "高活跃期稳定日更" },
+    { cx: 860, h: 186, date: "11/25", note: "单日最高超 30 万曝光（点击看后台）", peak: true, proofKey: "xAnalytics" },
+    { cx: 904, h: 42, date: "11/28", note: "峰值后回落至日常高水位" },
+    { cx: 948, h: 26, date: "12/03", note: "20 天运营期累计 140 万曝光" },
+    { cx: 992, h: 16, date: "12/11", note: "统计截止日，24 小时活粉 4,500" }
+  ],
+
+  proofGalleryOrder: ["sophonCover", "xAnalytics", "xPost250k", "gemini16h"],
+
+  proofs: {
+    sophonCover: {
+      title: "《三体·智子》重制版封面原画",
+      caption: "放弃初版复杂元素，收敛成单一巨型机械眼眸注视地球，手机小图半秒抓住视线。",
+      src: "assets/proofs/sophon-eye-cover.webp"
+    },
+    xAnalytics: {
+      title: "海外 X（推特）后台真实数据截图",
+      caption: "20 天运营期 140 万曝光、4,200 蓝V粉丝（占 5,900 总粉 70% 以上）、24 小时活粉 4,500、单日峰值超 30 万。",
+      src: "assets/proofs/x-analytics-140w.webp"
+    },
+    xPost250k: {
+      title: "单条 Meta Muse 硬件实测原帖截图",
+      caption: "实测虚拟机配置并与同档云主机比价，单条斩获 25.09 万浏览、551 次收藏与 202 条评论。",
+      src: "assets/proofs/x-post-250k.webp"
+    },
+    gemini16h: {
+      title: "Gemini 3 Pro 发布当日实测抖音后台截图",
+      caption: "上线 16 小时单平台 76.2 万播放、3.47 万点赞，单小时峰值 11.6 万，登上抖音社会榜第 37 位。",
+      src: "assets/proofs/gemini3-16h-76w.webp"
+    }
+  }
 };
