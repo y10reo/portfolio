@@ -1,134 +1,172 @@
 window.PORTFOLIO_DATA = {
   reels: [
     {
-      id: 'fleet',
-      index: '01',
-      label: '01 水滴击穿舰队',
-      caption: '《三体·智子》全代码程序化渲染画面 · 零 AI 生图 · 抖音 30.5 万播放',
-      video: 'assets/media/clip-01-fleet.mp4',
-      poster: 'assets/media/poster-01-fleet.webp'
+      id: 'sophon',
+      num: '01',
+      timecode: '01:05 - 01:11',
+      label: '智子抵近',
+      caption: '两颗智子穿越深空抵近地球，全程用代码逐帧渲染。',
+      video: 'assets/media/clip-01-sophon.mp4',
+      poster: 'assets/media/poster-01-sophon.webp'
     },
     {
       id: 'collider',
-      index: '02',
-      label: '02 对撞干扰',
-      caption: '《三体·智子》全代码程序化渲染画面 · 粒子对撞机干扰 · 零 AI 生图',
+      num: '02',
+      timecode: '01:16 - 01:27',
+      label: '粒子对撞截断',
+      caption: '闯入高能对撞机现场，打乱人类基础物理实验结果。',
       video: 'assets/media/clip-02-collider.mp4',
       poster: 'assets/media/poster-02-collider.webp'
+    },
+    {
+      id: 'techtree',
+      num: '03',
+      timecode: '01:34 - 01:46',
+      label: '科技树锁死',
+      caption: '基础物理理论分支逐一灰化停滞，人类科技被卡死在原地。',
+      video: 'assets/media/clip-03-techtree.mp4',
+      poster: 'assets/media/poster-03-techtree.webp'
+    },
+    {
+      id: 'doomsday',
+      num: '04',
+      timecode: '02:31 - 02:44',
+      label: '末日两千战舰',
+      caption: '终版收在两千艘战舰迎击水滴的高潮段落，拉住整片完播率。',
+      video: 'assets/media/clip-04-doomsday.mp4',
+      poster: 'assets/media/poster-04-doomsday.webp'
     }
   ],
 
   proofGallery: [
     {
       id: 'x-analytics',
-      tab: '01 X 90天后台',
-      title: 'X（推特）账号 @y10reo · 90 天官方后台数据原图',
-      sub: '累计 140 万曝光 · 5,900 粉丝中 4,200 蓝 V 认证（占比超 70%）· 4,500 近 24 小时活跃粉',
+      tab: '海外 X 后台',
+      title: '海外 X（推特）账号 @y10reo · 运营期后台截图',
+      sub: '20 天运营期累计 140 万曝光 · 5,900 粉丝中有 4,200 名蓝 V（占 70% 以上）· 24 小时活跃粉 4,500',
       src: 'assets/proofs/x-analytics-140w.webp',
-      alt: 'X 账号 @y10reo 90 天后台真实数据截图：140 万曝光、4,200 蓝 V 认证粉丝'
+      alt: '海外 X（推特）账号 @y10reo 运营期后台截图：140 万曝光、4,200 蓝 V 粉丝'
     },
     {
       id: 'x-post',
-      tab: '02 X 25万爆款帖',
-      title: '单条工具实测爆款原帖 · 25.09 万自然浏览',
-      sub: 'Meta Muse 虚拟机硬件参数一手实测与同档云主机比价 · 25.09 万自然浏览 · 551 收藏 / 202 评论',
+      tab: '25 万爆款原帖',
+      title: '单条工具实测原帖 · 25.09 万浏览',
+      sub: '实测 Meta Muse 虚拟机硬件配置并与同档云主机比价 · 25.09 万浏览 · 551 收藏 / 202 评论',
       src: 'assets/proofs/x-post-250k.webp',
-      alt: 'X 平台单条虚拟机参数一手实测原帖截图：25.09 万浏览'
+      alt: 'X 平台单条虚拟机参数实测原帖截图：25.09 万浏览'
     },
     {
       id: 'gemini-16h',
-      tab: '03 抖音 16h 曲线',
-      title: 'Gemini 3 Pro 发布当日首测 · 抖音 16 小时流量趋势原图',
-      sub: '登上抖音社会榜第 37 · 单平台 16 小时 76.2 万播放、3.47 万点赞，单小时峰值 11.6 万，全网累计播放超 100 万',
+      tab: '抖音 16 小时曲线',
+      title: 'Gemini 3 Pro 发布当日首测 · 抖音 16 小时后台',
+      sub: '登上抖音社会榜第 37 位 · 单平台 16 小时 76.2 万播放、3.47 万赞，单小时最高 11.6 万，全网破百万',
       src: 'assets/proofs/gemini3-16h-76w.webp',
-      alt: 'Gemini 3 Pro 首测视频发布 16 小时抖音官方后台曲线原图：76.2 万播放'
+      alt: 'Gemini 3 Pro 首测视频上线 16 小时抖音后台曲线截图：76.2 万播放'
     }
   ],
 
-  sophonVersions: {
-    v6: {
-      meta: '第六版初发基准 · 215 秒（6,465 帧）· 响度 -13.5 LUFS · 12 小时约 8,000 播',
-      attribution: '初发后台诊断结论：前 22 秒仅有静默台灯推进镜头且无核心字幕，信息流极易滑走；暗场偏沉且响度偏低（-13.5 LUFS），尾声留白段过长拖累整体完播。',
-      metrics: [
-        {
-          label: '2 秒跳出率',
-          prev: 'V6 初发基准',
-          value: '53.2%',
-          accent: false,
-          delta: '半数观众开场即划走',
-          deltaMuted: true,
-          note: '开头近 30 秒慢铺垫，前 22 秒无核心字幕钩子'
-        },
-        {
-          label: '人均播放时长',
-          prev: 'V6 初发基准',
-          value: '8秒',
-          accent: false,
-          delta: '停留在开场桌面镜头',
-          deltaMuted: true,
-          note: '观众尚未进入质子展开与对撞机核心悬疑'
-        },
-        {
-          label: '5 秒完播率',
-          prev: 'V6 初发基准',
-          value: '28.0%',
-          accent: false,
-          delta: '暗场与低响度吃亏',
-          deltaMuted: true,
-          note: '信息流快划时画面反差不足，难以留住视线'
-        },
-        {
-          label: '整体完播率',
-          prev: 'V6 初发基准',
-          value: '1.5%',
-          accent: false,
-          delta: '215 秒尾声拖长',
-          deltaMuted: true,
-          note: '评论区反馈高质但节奏偏慢，需精准手术式重剪'
-        }
-      ]
+  sophonCutMetrics: [
+    {
+      id: 'bounce',
+      label: '2 秒跳出率',
+      v6Num: 53.2,
+      v7Num: 23.8,
+      unit: '%',
+      decimals: 1,
+      accent: true,
+      v6Note: '超过一半人开场就划走',
+      v7Note: '直降 29.4 个百分点',
+      v6Sub: '初版基准',
+      v7Sub: '初版 53.2%'
     },
-    v7: {
-      meta: '第七版终版改版 · 166 秒（4,995 帧）· 响度 -10.4 LUFS · 抖音 30.5 万播 / 1.3 万赞',
-      attribution: '改版归因说明：砍掉开头约 30 秒慢铺垫并移植狂风与对撞轰鸣作开场钩子，整体响度拉升至 -10.4 LUFS（真峰值 -1.4 dBTP）、暗场局部提亮 11%–19%；如实注明终版发布时间由 12:00 调整至 17:00，2 秒跳出率腰斩属于纯内容钩子信号。',
-      metrics: [
-        {
-          label: '2 秒跳出率',
-          prev: 'V6 53.2% →',
-          value: '23.8%',
-          accent: true,
-          delta: '直降 29.4pp · 纯内容钩子信号',
-          deltaMuted: false,
-          note: '从「全世界的加速器都疯了」前 1 秒强切入'
-        },
-        {
-          label: '人均播放时长',
-          prev: 'V6 8秒 →',
-          value: '35秒',
-          accent: false,
-          delta: '提升 4.4 倍',
-          deltaMuted: false,
-          note: '观众完整进入质子展开与科技锁死主叙事'
-        },
-        {
-          label: '5 秒完播率',
-          prev: 'V6 28.0% →',
-          value: '58.08%',
-          accent: false,
-          delta: '翻倍以上跃升',
-          deltaMuted: false,
-          note: '暗场提亮与 -10.4 LUFS 响度稳住前五秒'
-        },
-        {
-          label: '整体完播率',
-          prev: 'V6 1.5% →',
-          value: '19.8%',
-          accent: true,
-          delta: '提升 13.2 倍 · 30.5 万播放',
-          deltaMuted: false,
-          note: '收束于两千艘战舰覆灭高潮，果断砍掉拖沓尾声'
-        }
-      ]
+    {
+      id: 'avg',
+      label: '人均播放时长',
+      v6Num: 8,
+      v7Num: 35,
+      unit: ' 秒',
+      decimals: 0,
+      accent: false,
+      v6Note: '大多停在开头慢镜头',
+      v7Note: '提高到 4.4 倍',
+      v6Sub: '初版基准',
+      v7Sub: '初版 8 秒'
+    },
+    {
+      id: 'ret5',
+      label: '5 秒完播率',
+      v6Num: 28.0,
+      v7Num: 58.08,
+      unit: '%',
+      decimals: 2,
+      accent: false,
+      v6Note: '画面偏暗、开场太慢',
+      v7Note: '翻了一倍多',
+      v6Sub: '初版基准',
+      v7Sub: '初版 28.0%'
+    },
+    {
+      id: 'complete',
+      label: '整体完播率',
+      v6Num: 1.5,
+      v7Num: 19.8,
+      unit: '%',
+      decimals: 1,
+      accent: true,
+      v6Note: '215 秒结尾拖得太长',
+      v7Note: '提高到 13.2 倍',
+      v6Sub: '初版基准',
+      v7Sub: '初版 1.5%'
     }
-  }
+  ],
+
+  sophonMeta: {
+    v6Header: '初版 · 215 秒 · 上线 12 小时约 8,000 播放',
+    v7Header: '终版 · 166 秒 · 抖音 30.5 万播放 / 1.3 万赞',
+    v6Attr: '初版问题很直接：前 22 秒只有缓慢推进的桌面镜头，没有字幕也没有冲突，观众刷到就划走了；加上整体画面偏暗、结尾太长，完播率被压在 1.5%。',
+    v7Attr: '改版只动最致命的三处：砍掉开头 30 秒慢铺垫，第 1 秒直接切进对撞机异常画面和轰鸣声；提亮暗部、拉高开场音量；收在两千战舰覆灭的高潮。终版发布时间从 12:00 调到 17:00，前 2 秒跳出率腰斩主要来自开场改剪。'
+  },
+
+  xPipelineSteps: [
+    {
+      num: '01',
+      time: '每日 11:00',
+      title: '抓 40+ 一手动态',
+      short: '跳过二手搬运，只留官方发布和一手实测消息。',
+      detailTitle: '多路同时抓一手信源，先筛掉水帖',
+      detailBody: '每天固定时间从海外 AI 官方发布、开源动态和一线实测里筛出 40 多条新消息，去掉重复转发和标题党，挑出 20 个最值得发的话题。',
+      sampleLabel: '为什么这样做',
+      sampleText: '海外科技圈只认首发和干货，消息晚半天或者全是二手搬运，蓝 V 根本不会互动。'
+    },
+    {
+      num: '02',
+      time: '按个人文风',
+      title: '自动写 20 条草稿',
+      short: '按 50 篇高赞原稿整理出的模板改写，像真人说话。',
+      detailTitle: '把高赞历史帖做成模板，去掉机器腔',
+      detailBody: '我把之前互动最好的 50 篇原稿拆出句式和节奏，教给 AI 按我的口吻写次日 20 条草稿。读起来像真人随手记下的判断，没有常见 AI 套话。',
+      sampleLabel: '实际效果',
+      sampleText: '内容既能每天稳定产 20 条，又保住了个人辨识度，最终攒下 4,200 名付费蓝 V 粉丝。'
+    },
+    {
+      num: '03',
+      time: '自动配图',
+      title: '抓原图并查链接',
+      short: '配官方无水印原图，发之前自动检查图片打不打得开。',
+      detailTitle: '拒绝糊图和裂图，把点击率守住',
+      detailBody: '每条稿子自动找对应的官方高清图或实测截图，并逐张验证图片链接能正常打开，避免出现空白占位图或带别人水印的图。',
+      sampleLabel: '避坑细节',
+      sampleText: '信息流里大家先看图再看字，一张糊图就会把整条推文的点击率拖垮。'
+    },
+    {
+      num: '04',
+      time: '错峰发帖',
+      title: '早晚两批定时发',
+      short: '00:05 与 14:35 分批发布，6 条外链配 14 条纯图文。',
+      detailTitle: '卡住海外活跃时段，同时防平台限流',
+      detailBody: '写稿和发布拆开跑，按 00:05 和 14:35 两批定时发完。每天 20 条里严格控制最多 6 条带外链、14 条纯原生图文，防止发太多链接被平台降权。',
+      sampleLabel: '跑出的结果',
+      sampleText: '20 天运营期累计 140 万曝光，单条虚拟机配置对比实测冲到 25.09 万浏览。'
+    }
+  ]
 };
